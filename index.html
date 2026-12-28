@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b4f6c" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="صياد بلطيم" />
+  <style>
+    :root {
+      --background: #f3f7fa;
+      --content: #f8fbfd;
+      --card: #ffffff;
+      --card-border: #dce7ef;
+      --border: #d5e2ec;
+      --foreground: #0d2230;
+      --muted-foreground: #526a7c;
+      --primary: #0b6e99;
+      --primary-foreground: #ffffff;
+      --secondary: #e2eff5;
+      --secondary-foreground: #0d2230;
+      --accent: #0ea5a4;
+      --link: #0b6e99;
+      --success: #0f8a5f;
+      --warning: #c27803;
+      --error: #c83e37;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #071924;
+        --content: #0a2230;
+        --card: #0e2939;
+        --card-border: #1d3f54;
+        --border: #1e4257;
+        --foreground: #edf6fb;
+        --muted-foreground: #96b4c7;
+        --primary: #38bdf8;
+        --primary-foreground: #05202f;
+        --secondary: #15364a;
+        --secondary-foreground: #edf6fb;
+        --accent: #2dd4bf;
+        --link: #7dd3fc;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+  </style>
+  <title>صياد بلطيم | دليل الصيد من برج البرلس للمنصورة الجديدة</title>
+  <script src="./vendor/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Tahoma", "Noto Sans Arabic", system-ui, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .day-active {
+      border-color: var(--primary) !important;
+      background: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+    .spot-selected {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .fade-in {
+      animation: fadeIn .22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideDown .28s cubic-bezier(.16,1,.3,1);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .progress-bar-bg {
+      background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
+    .soft-badge-success {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+    }
+    .soft-badge-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+    }
+    .soft-badge-error {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 28%, transparent);
+    }
+    .soft-badge-primary {
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .soft-surface {
+      background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+    }
+    .marine-hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, var(--card)) 0%, var(--card) 58%, color-mix(in srgb, var(--accent) 10%, var(--card)) 100%);
+    }
+    .btn-hover {
+      transition: transform .12s ease, opacity .15s ease, background-color .15s ease;
+    }
+    .btn-hover:active { transform: scale(0.97); }
+    .map-pin { cursor: pointer; transition: transform .16s ease; transform-box: fill-box; transform-origin: center; }
+    .map-pin:hover { transform: scale(1.16); }
+    @media (max-width: 639px) {
+      .mobile-bottom-pad { padding-bottom: 78px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-3 left-3 right-3 z-50 flex flex-col gap-2 pointer-events-none max-w-md mx-auto"></div>
+
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-8 mobile-bottom-pad">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 -mx-3 sm:-mx-5 px-3 sm:px-5 py-2.5 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Custom App Emblem -->
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[var(--border)]"
+               style="background: linear-gradient(145deg, #0b4f6c, #087ca7);">
+            <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" aria-hidden="true">
+              <path d="M9 17c3.8-4.2 10.5-4.4 14.5-1.2l3.8-3v9.2l-3.8-3c-4 3.2-10.7 3-14.5-1.2a1.1 1.1 0 0 1 0-0.8Z" fill="#f0f9ff" stroke="#bae6fd" stroke-width="0.9" stroke-linejoin="round"/>
+              <circle cx="13.2" cy="16.2" r="1.15" fill="#0b4f6c"/>
+              <path d="M5 26.5c3.5-2.3 7-2.3 10.5 0s7 2.3 10.5 0 4.5-1.6 5.5-0.8" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold leading-tight truncate text-[var(--foreground)]">صياد بلطيم</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">برج البرلس ← بلطيم ← جمصة ← المنصورة الجديدة</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-refresh" type="button" class="btn-hover flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:opacity-90" title="تحديث التوقعات وفحص التغيرات">
+            <svg id="refresh-icon" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+            </svg>
+            <span class="hidden sm:inline">تحديث</span>
+          </button>
+
+          <button id="btn-bell" type="button" class="btn-hover relative p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90" aria-label="التنبيهات">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span id="alert-badge" class="absolute -top-1 -left-1 min-w-[18px] h-[18px] px-1 rounded-full text-xs font-bold flex items-center justify-center tabular-nums"
+                  style="background: var(--error); color: #fff;">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden sm:flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar" aria-label="الأقسام الرئيسية">
+        <button data-tab="today" class="nav-tab tab-active px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">اليوم والأسبوع</button>
+        <button data-tab="spots" class="nav-tab bg-[var(--card)] text-[var(--foreground)] px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">أماكن الصيد (9)</button>
+        <button data-tab="alerts" class="nav-tab bg-[var(--card)] text-[var(--foreground)] px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">التنبيهات والتحديثات</button>
+        <button data-tab="guide" class="nav-tab bg-[var(--card)] text-[var(--foreground)] px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">الطعوم ودفتر صيدك</button>
+      </nav>
+    </header>
+
+    <!-- Data Source & Status Strip -->
+    <div id="status-bar" class="mt-3 mb-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="source-dot" class="w-2 h-2 rounded-full shrink-0" style="background: var(--warning);"></span>
+        <span id="source-label" class="text-[var(--foreground)] font-medium truncate">جاري تجهيز التوقعات...</span>
+      </div>
+      <span id="last-updated" class="text-[var(--muted-foreground)] tabular-nums shrink-0"></span>
+    </div>
+
+    <!-- Main Tab Views -->
+    <main id="app-content" class="space-y-4">
+
+      <!-- ============ TAB 1: TODAY & WEEK ============ -->
+      <section id="tab-today" class="space-y-4 fade-in">
+
+        <!-- Hero Card for Selected Day -->
+        <div id="hero-card" class="marine-hero rounded-2xl border border-[var(--border)] p-4 sm:p-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 7-Day Best Fishing Days Strip -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">أفضل أيام الأسبوع للصيد (اضغط على أي يوم)</h2>
+            <span id="best-day-summary" class="text-xs font-semibold text-[var(--primary)]"></span>
+          </div>
+          <div id="week-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Best Times of Day + 24h Curve -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">أفضل أوقات الصيد في اليوم</h2>
+              <p id="times-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: color-mix(in srgb, var(--success) 45%, transparent);"></span>ذهبية (Major)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: color-mix(in srgb, var(--primary) 35%, transparent);"></span>ثانوية (Minor)</span>
+            </div>
+          </div>
+
+          <!-- 24h SVG Activity Chart -->
+          <div id="hourly-chart-wrap" class="w-full overflow-x-auto">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Selected Hour Readout -->
+          <div id="hour-readout" class="px-3 py-2 rounded-xl soft-surface border border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">اضغط على أي ساعة في المنحنى لمعرفة تفاصيل الموج والرياح والنشاط</span>
+          </div>
+
+          <!-- Key Solunar & Light Windows -->
+          <div id="windows-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- All Fishing Factors Grid -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">كل عوامل صيد الأسماك لليوم المختار</h2>
+            <span id="factors-day-badge" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="factors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Top 3 Spots Preview for Selected Day -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">ترشيح اليوم لأفضل أماكن الصيد</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">مرتّبة تلقائياً حسب الموج واتجاه الرياح اليوم</p>
+            </div>
+            <button type="button" onclick="switchTab('spots')" class="text-xs font-semibold text-[var(--link)] hover:underline whitespace-nowrap">عرض الـ 9 أماكن ←</button>
+          </div>
+          <div id="top-spots-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: SPOTS ============ -->
+      <section id="tab-spots" class="hidden space-y-4 fade-in">
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">خريطة الساحل: من برج البرلس حتى المنصورة الجديدة</h2>
+              <p id="spots-day-note" class="text-xs text-[var(--muted-foreground)]"></p>
+            </div>
+            <select id="spots-day-select" class="text-xs px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Interactive Coastal SVG Map -->
+          <div class="w-full overflow-x-auto pb-1">
+            <div id="coastal-map-wrap" class="min-w-[320px]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+            <button data-spot-filter="all" class="spot-filter tab-active px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">الكل (9)</button>
+            <button data-spot-filter="best" class="spot-filter bg-[var(--card)] text-[var(--foreground)] px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">الأفضل اليوم ⭐</button>
+            <button data-spot-filter="harbor" class="spot-filter bg-[var(--card)] text-[var(--foreground)] px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">بوغاز وميناء</button>
+            <button data-spot-filter="beach" class="spot-filter bg-[var(--card)] text-[var(--foreground)] px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">بحر وحواجز</button>
+            <button data-spot-filter="lake" class="spot-filter bg-[var(--card)] text-[var(--foreground)] px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">بحيرة ومصب</button>
+            <button data-spot-filter="fav" class="spot-filter bg-[var(--card)] text-[var(--foreground)] px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold whitespace-nowrap btn-hover">المفضلة</button>
+          </div>
+        </div>
+
+        <div id="spots-list" class="grid grid-cols-1 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: ALERTS ============ -->
+      <section id="tab-alerts" class="hidden space-y-4 fade-in">
+
+        <!-- Notification Permission & Quick Actions -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">إشعارات الأيام وتحديثات البحر</h2>
+              <p id="notif-permission-status" class="text-xs text-[var(--muted-foreground)]"></p>
+            </div>
+            <button id="btn-enable-notif" type="button" class="btn-hover px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0"
+                    style="background: var(--primary); color: var(--primary-foreground);">
+              تفعيل الإشعارات
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btn-check-updates" type="button" class="btn-hover px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-semibold">
+              فحص التحديثات الآن
+            </button>
+            <button id="btn-test-notif" type="button" class="btn-hover px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-semibold">
+              تجربة إشعار
+            </button>
+            <button id="btn-sim-update" type="button" class="btn-hover px-3 py-2 rounded-xl soft-badge-primary text-xs font-semibold">
+              محاكاة تحديث توقعات
+            </button>
+          </div>
+
+          <p class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+            ملاحظة مهمة: إشعارات المتصفح تعمل فور فتح التطبيق أو تثبيته على الموبايل وعند الضغط على «فحص التحديثات». لو عايز إشعارات تلقائية والتطبيق مقفول تماماً (Push)، ده بيحتاج ربط بخدمة إشعارات سحابية مجانية.
+          </p>
+        </div>
+
+        <!-- Alert Threshold Settings -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-4">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">قواعد التنبيه المخصصة لك</h3>
+
+          <div class="space-y-3">
+            <label class="block space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-[var(--foreground)]">نبّهني لما تقييم أي يوم يوصل على الأقل:</span>
+                <span id="rule-score-val" class="font-bold tabular-nums text-[var(--primary)]">75%</span>
+              </div>
+              <input id="rule-score" type="range" min="55" max="90" step="5" value="75" class="w-full accent-[var(--primary)]" />
+            </label>
+
+            <label class="block space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-[var(--foreground)]">تحذير ارتفاع الموج / النوة فوق:</span>
+                <span id="rule-wave-val" class="font-bold tabular-nums text-[var(--warning)]">1.5 م</span>
+              </div>
+              <input id="rule-wave" type="range" min="1.0" max="2.5" step="0.1" value="1.5" class="w-full accent-[var(--warning)]" />
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+                <input id="rule-change" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4 rounded" />
+                <span>نبّهني لو أي يوم تغيّر تقييمه بمقدار ±8 درجات أو أكثر</span>
+              </label>
+
+              <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                <span>موعد التذكير:</span>
+                <select id="rule-time" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+                  <option value="05:00">05:00 ص (قبل الفجر)</option>
+                  <option value="06:00">06:00 ص</option>
+                  <option value="16:00">04:00 م (قبل الغروب)</option>
+                  <option value="20:00" selected>08:00 م (تخطيط لبكرة)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts Log -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">سجل التنبيهات والتحديثات</h3>
+            <button id="btn-clear-alerts" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">تحديد الكل كمقروء</button>
+          </div>
+          <div id="alerts-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: GUIDE & CATCH LOG ============ -->
+      <section id="tab-guide" class="hidden space-y-4 fade-in">
+
+        <!-- Seasonal Species & Baits Matrix -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">دليل الأسماك والطعوم (ساحل البرلس – المنصورة الجديدة)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">موسم الشتاء الحالي (ديسمبر – فبراير) ومواسم السنة</p>
+          </div>
+          <div id="species-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- My Catch Log -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">دفتر صيدك الشخصي</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">سجّل طلعاتك والطعوم الناجحة — بيتحفظ على جهازك تلقائياً</p>
+            </div>
+            <span id="log-count" class="text-xs font-semibold soft-badge-primary px-2.5 py-1 rounded-full tabular-nums">0 طلعة</span>
+          </div>
+
+          <form id="catch-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl soft-surface border border-[var(--border)]">
+            <select id="log-spot" required class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+              <!-- Populated by JS -->
+            </select>
+            <input id="log-fish" type="text" required placeholder="نوع السمك (مثلاً: قاروص، دنيس، بوري)" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs" />
+            <input id="log-bait" type="text" placeholder="الطعم المستخدم (مثلاً: جمبري حي)" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs" />
+            <input id="log-amount" type="text" placeholder="الوزن أو العدد (مثلاً: 2.5 كيلو / 4 سمكات)" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs" />
+            <div class="sm:col-span-2 flex items-center gap-2">
+              <input id="log-date" type="date" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs flex-1" />
+              <button type="submit" class="btn-hover px-4 py-2 rounded-lg text-xs font-bold shrink-0" style="background: var(--primary); color: var(--primary-foreground);">حفظ الطلعة</button>
+            </div>
+          </form>
+
+          <div id="catch-log-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Install on Phone Guide -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">إزاي تثبّت التطبيق على موبايلك (Android / iPhone)؟</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl soft-surface border border-[var(--border)] space-y-1.5">
+              <div class="font-bold text-[var(--foreground)]">على موبايل أندرويد (Chrome)</div>
+              <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)]">
+                <li>افتح رابط التطبيق (PWA) على متصفح Chrome.</li>
+                <li>اضغط على الثلاث نقاط <span class="font-bold text-[var(--foreground)]">⋮</span> أعلى الشاشة.</li>
+                <li>اختار <span class="font-bold text-[var(--foreground)]">«تثبيت التطبيق»</span> أو «إضافة إلى الشاشة الرئيسية».</li>
+                <li>هيظهر بأيقونته ويشتغل زي تطبيق أصلي بدون إنترنت!</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl soft-surface border border-[var(--border)] space-y-1.5">
+              <div class="font-bold text-[var(--foreground)]">على آيفون (Safari)</div>
+              <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)]">
+                <li>افتح رابط التطبيق على متصفح Safari.</li>
+                <li>اضغط زر المشاركة <span class="font-bold text-[var(--foreground)]">Share (↑)</span> أسفل الشاشة.</li>
+                <li>اختار <span class="font-bold text-[var(--foreground)]">«Add to Home Screen»</span>.</li>
+                <li>اضغط «Add» وهيتحفظ على شاشتك الرئيسية.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-2 py-1.5 flex items-center justify-around gap-1" aria-label="تنقل الموبايل">
+    <button data-tab="today" class="mob-tab flex-1 flex flex-col items-center gap-0.5 py-1 rounded-xl text-xs font-semibold text-[var(--primary)]">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button data-tab="spots" class="mob-tab flex-1 flex flex-col items-center gap-0.5 py-1 rounded-xl text-xs font-semibold text-[var(--muted-foreground)]">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>الأماكن</span>
+    </button>
+    <button data-tab="alerts" class="mob-tab relative flex-1 flex flex-col items-center gap-0.5 py-1 rounded-xl text-xs font-semibold text-[var(--muted-foreground)]">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>تنبيهات</span>
+    </button>
+    <button data-tab="guide" class="mob-tab flex-1 flex flex-col items-center gap-0.5 py-1 rounded-xl text-xs font-semibold text-[var(--muted-foreground)]">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      <span>الدليل</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. REAL GEOGRAPHY: 9 FISHING SPOTS (BORG EL-BURULLUS -> NEW MANSOURA)
+    // =========================================================================
+    const COAST_SPOTS = [
+      {
+        id: 'burullus-harbor',
+        name: 'بوغاز وميناء برج البرلس (المالح)',
+        shortName: 'برج البرلس',
+        area: 'برج البرلس - كفر الشيخ',
+        lat: 31.576, lon: 30.985,
+        mapX: 46, mapY: 54,
+        category: 'harbor',
+        categoryLabel: 'بوغاز وميناء',
+        shelter: 0.90,        // Very sheltered from high winter waves
+        turbidityBonus: 0.9,  // Loves stirred water for sea bass & lout
+        minSafeWave: 0.2,
+        bestWindDirs: ['W', 'NW', 'N', 'SW'],
+        fish: ['قاروص', 'لوت', 'عروس', 'دنيس', 'بوري', 'طوبار', 'نقط'],
+        baits: 'جمبري حي (رقم 1 للقاروص)، دود نار، سردين مملح، طعم حي صغير',
+        method: 'توشيح بالجمبري الحي على الحواجز الخارجية أو تسقيط جنب اللسان مع دخول المد.',
+        access: 'سهل بالعربية والموتوسيكل — رصيف وحواجز خرسانية متوفرة.',
+        tip: 'في أيام النوة والموج العالي، البوغاز هو رقم 1 لأن السمك بيدخل يحتمي من البحر الهايج.'
+      },
+      {
+        id: 'burullus-bridge',
+        name: 'تحت الكوبري / مدخل بحيرة البرلس',
+        shortName: 'تحت الكوبري',
+        area: 'بحيرة البرلس - برج البرلس',
+        lat: 31.558, lon: 30.996,
+        mapX: 98, mapY: 88,
+        category: 'lake',
+        categoryLabel: 'بحيرة ومصب',
+        shelter: 0.96,
+        turbidityBonus: 0.7,
+        minSafeWave: 0.0,
+        bestWindDirs: ['W', 'NW', 'N', 'SW', 'S'],
+        fish: ['بوري', 'طوبار', 'بلطي البرلس', 'قاروص صغير', 'ثعبان سمك'],
+        baits: 'عجينة بلدي/مصلحة، جمبري عقر، دود أرض، ردة + عيش',
+        method: 'غماز خفيف للبوري والطوبار والبلطي، أو توشيح بالجمبري العقر قرب مجرى المياه.',
+        access: 'ممتاز ومناسب لكل الأعمار — أمان تام حتى في أشد أيام الشتاء.',
+        tip: 'وقت ما المية تكون داخلة من البحر للبحيرة (المد) فرص القاروص والطوبار بتزيد جداً.'
+      },
+      {
+        id: 'shehabiya-fanar',
+        name: 'رأس وحواجز الشهابية / الفنار',
+        shortName: 'الفنار / الشهابية',
+        area: 'غرب مصيف بلطيم',
+        lat: 31.588, lon: 31.055,
+        mapX: 162, mapY: 42,
+        category: 'beach',
+        categoryLabel: 'بحر وحواجز',
+        shelter: 0.62,
+        turbidityBonus: 0.85,
+        minSafeWave: 0.3,
+        bestWindDirs: ['NW', 'N', 'NE'],
+        fish: ['قاروص', 'شراغيش', 'مرمار', 'دنيس', 'نقط'],
+        baits: 'دود نار، جمبري، قبقب (سلطعون) للدنيس، سردين طازج',
+        method: 'حدّاف خفيف على الرملة بين الحواجز أو كاستينج/سبينينج في الفجر.',
+        access: 'ممتاز على الطريق الدولي الساحلي مع نزلة رملية ممهدة.',
+        tip: 'اختار الزوايا الهادية ورا الحاجز الصخري عشان ترمي في المية الفايرة (الفوم).'
+      },
+      {
+        id: 'baltim-resort',
+        name: 'مصيف بلطيم (الأمل والنرجس والزهراء)',
+        shortName: 'مصيف بلطيم',
+        area: 'بلطيم - كفر الشيخ',
+        lat: 31.594, lon: 31.113,
+        mapX: 232, mapY: 36,
+        category: 'beach',
+        categoryLabel: 'بحر وحواجز',
+        shelter: 0.68,
+        turbidityBonus: 0.85,
+        minSafeWave: 0.3,
+        bestWindDirs: ['NW', 'N', 'W'],
+        fish: ['قاروص', 'دنيس', 'نقط / شفش', 'مرمار', 'بوري', 'سردين'],
+        baits: 'دود نار (نقط وقاروص)، جمبري طازة، سردين مملح، عجينة للبوري',
+        method: 'صيد من فوق حواجز الأمواج (حرص من الزحلقة!) أو حداف شاطئي بين الحواجز.',
+        access: 'أسهل مكان ليك من بلطيم — مواصلات وخدمات قريبة.',
+        tip: 'الشتاء في شاطئ الأمل والنرجس ممتاز للقاروص والشفش في الفجر ومع هدوء الموج بعد المطر.'
+      },
+      {
+        id: 'black-sand',
+        name: 'الرمال السوداء / بر بحري',
+        shortName: 'بر بحري',
+        area: 'شرق بلطيم',
+        lat: 31.573, lon: 31.225,
+        mapX: 306, mapY: 48,
+        category: 'beach',
+        categoryLabel: 'بحر وحواجز',
+        shelter: 0.45,
+        turbidityBonus: 0.75,
+        minSafeWave: 0.3,
+        bestWindDirs: ['N', 'NE', 'NW'],
+        fish: ['قاروص', 'دنيس', 'لوت', 'شراغيش', 'مرمار'],
+        baits: 'جمبري بقشره، جزل سردين، دود نار، سلطعون',
+        method: 'حدّاف بعيد (Surfcasting) بعود 3.9–4.2 م ورصاص 100–120 جم في الأيام الهادية.',
+        access: 'شاطئ مفتوح ومحتاج احتياط لو الموج أعلى من 1.2م.',
+        tip: 'مكان قليل الزحمة؛ لما البحر ينام تحت 1.0م بتطلع أحجام محترمة جداً من الدنيس والقاروص.'
+      },
+      {
+        id: 'kitchener-drain',
+        name: 'مصب كوتشنر / الحفير',
+        shortName: 'مصرف الحفير',
+        area: 'شرق بلطيم - حدود الدقهلية',
+        lat: 31.515, lon: 31.345,
+        mapX: 382, mapY: 72,
+        category: 'lake',
+        categoryLabel: 'بحيرة ومصب',
+        shelter: 0.80,
+        turbidityBonus: 0.95,
+        minSafeWave: 0.1,
+        bestWindDirs: ['W', 'NW', 'N', 'E'],
+        fish: ['بوري', 'طوبار', 'قاروص على المصب', 'نقط'],
+        baits: 'عجينة، دود نار، جمبري صغير، ردة + زيت سردين (زفرة)',
+        method: 'غماز مية بطيئة للبوري والطوبار، وشبكة أو رمال/توشيح على نقطة التقاء المصب بالبحر.',
+        access: 'قريب من الدولي الساحلي — الأفضل النهار والفجر.',
+        tip: 'المية المختلطة (مالح/عذب) دايماً بتجذب أسراب البوري والقاروص الجعانة بعد النوة.'
+      },
+      {
+        id: 'qalabsho',
+        name: 'قلبشو (شاطئ البوري والمزارع)',
+        shortName: 'قلبشو',
+        area: 'غرب جمصة - الدقهلية',
+        lat: 31.462, lon: 31.448,
+        mapX: 454, mapY: 84,
+        category: 'beach',
+        categoryLabel: 'بحر وحواجز',
+        shelter: 0.60,
+        turbidityBonus: 0.80,
+        minSafeWave: 0.25,
+        bestWindDirs: ['NW', 'N', 'NE'],
+        fish: ['بوري', 'طوبار', 'دنيس', 'قاروص', 'مرمار'],
+        baits: 'عجينة بلدي مصلحة للبوري، دود نار، جمبري',
+        method: 'تشكيلي (فراشة) للبوري بالعجينة أو حداف خفيف للقاروص والدنيس.',
+        access: 'مشهورة جداً في موسم البوري (أكتوبر – يناير) وبتتملي صيادين الفجر.',
+        tip: 'لو الهوا بحري خفيف والموج هادي، قلبشو بتعمل شغل عالي جداً في البوري والطوبار.'
+      },
+      {
+        id: 'gamasa-tongue',
+        name: 'لسان وحواجز جمصة (المايو والصناعية)',
+        shortName: 'لسان جمصة',
+        area: 'جمصة - الدقهلية',
+        lat: 31.454, lon: 31.525,
+        mapX: 522, mapY: 76,
+        category: 'harbor',
+        categoryLabel: 'بوغاز وميناء',
+        shelter: 0.78,
+        turbidityBonus: 0.80,
+        minSafeWave: 0.25,
+        bestWindDirs: ['W', 'NW', 'N', 'NE'],
+        fish: ['دنيس', 'قاروص', 'مرمار', 'شراغيش', 'كاليماري', 'بوري'],
+        baits: 'سلطعون (قبقب) للدنيس الكبير، جمبري، دود نار، كاليماري/سردين',
+        method: 'توشيح جنب الصخر للقاروص والشراغيش أو تسقيط/حداف دنيس على العميق.',
+        access: 'طريق ممهد وخدمات كاملة — مثالي لطلعة من بلطيم مع صحابك.',
+        tip: 'اللسان بيصد الموج الغربي جزئياً؛ اختار الناحية الشرقية الهادية وقت الهوا الغربي.'
+      },
+      {
+        id: 'new-mansoura',
+        name: 'شاطئ وكورنيش المنصورة الجديدة',
+        shortName: 'المنصورة الجديدة',
+        area: 'المنصورة الجديدة - الدقهلية',
+        lat: 31.455, lon: 31.590,
+        mapX: 588, mapY: 72,
+        category: 'beach',
+        categoryLabel: 'بحر وحواجز',
+        shelter: 0.65,
+        turbidityBonus: 0.70,
+        minSafeWave: 0.3,
+        bestWindDirs: ['N', 'NW', 'NE'],
+        fish: ['دنيس', 'قاروص', 'مرمار', 'شراغيش', 'بوري'],
+        baits: 'دود نار، جمبري صغير، عجينة، قبقب',
+        method: 'حداف نضيف من الشاطئ أو قرب الحواجز وقت الغروب والليل الهادي.',
+        access: 'ممتاز ومريح جداً للوقفة الليلية على الكورنيش والرمال.',
+        tip: 'أفضل شغلها مع ثبات الضغط وصفاء المية النسبي، خصوصاً للدنيس والمرمار.'
+      }
+    ];
+
+    const SPECIES_GUIDE = [
+      { name: 'القاروص (Sea Bass)', season: 'ذروة الشتاء (أكتوبر – مارس)', bait: 'جمبري حي، دود نار، سمك حي صغير، رابالا', bestSpots: 'بوغاز البرلس، مصيف بلطيم، بر بحري', tip: 'بيحب المية المعكرة شوية والرغاوي (الفوم) الفجر والغروب.' },
+      { name: 'الدنيس (Sea Bream)', season: 'أواخر الخريف والشتاء والربيع', bait: 'قبقب/سلطعون، جمبري بقشره، جندوفلي، دود', bestSpots: 'لسان جمصة، المنصورة الجديدة، مصيف بلطيم', tip: 'قرب الحواجز والصخر وعلى الرمل الغريق لما الموج يهدى تحت 1م.' },
+      { name: 'البوري والطوبار', season: 'ممتاز في الشتاء (أكتوبر – فبراير)', bait: 'عجينة بلدي/مصلحة، ردة بزفرة، دود أرض', bestSpots: 'قلبشو، تحت الكوبري، مصرف الحفير', tip: 'شغل غماز حساس جداً — خلي خيطك رفيع (0.20–0.25).' },
+      { name: 'اللوت والعروس', season: 'الخريف والشتاء والربيع', bait: 'جمبري حي، بوري صغير حي، جزل سردين', bestSpots: 'ميناء وبوغاز البرلس، بر بحري', tip: 'سمكة مقاتلة؛ جهز ماكينة سحب (دراج) مضبوط وشعر قوي.' },
+      { name: 'النقط والشفش والمرمار', season: 'طول السنة (ممتاز في الشتاء)', bait: 'دود نار، سردين مملح، جمبري مفروم', bestSpots: 'مصيف بلطيم، الشهابية، المنصورة الجديدة', tip: 'ممتازة في الحداف الخفيف مع هدوء الهوا وقت الشروق.' },
+      { name: 'الشراغيش وبلطي البرلس', season: 'طول السنة', bait: 'عجينة، جمبري عقر، دود نار/أرض', bestSpots: 'حواجز البرلس وجمصة (شراغيش) • تحت الكوبري (بلطي)', tip: 'أول ما تشتغل معاك هتسليك طول اليوم!' }
+    ];
+
+    // =========================================================================
+    // 2. ASTRONOMICAL & SOLUNAR ENGINE (ACCURATE FOR BALTIM 31.59°N, 31.11°E)
+    // =========================================================================
+    const BALTIM_LAT = 31.594;
+    const BALTIM_LON = 31.113;
+    const TZ_OFFSET = 2; // Egypt winter time (EET = UTC+2)
+
+    function getMoonData(dateObj) {
+      // Synodic month calculation from known New Moon: 2000-01-06 18:14 UTC
+      const synodic = 29.53058867;
+      const refMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const dayMs = dateObj.getTime();
+      const diffDays = (dayMs - refMs) / 86400000;
+      const age = ((diffDays % synodic) + synodic) % synodic;
+      const phaseFrac = age / synodic; // 0 = New, 0.5 = Full
+      const illumination = Math.round(((1 - Math.cos(phaseFrac * 2 * Math.PI)) / 2) * 100);
+
+      let name = 'محاق';
+      let solunarPower = 0.92;
+      let fishNote = 'المحاق ممتاز للصيد النهاري والفجر والغروب — السمك بيبحث عن الأكل بقوة.';
+      if (age < 1.8 || age > 27.7) { name = 'محاق'; solunarPower = 0.95; fishNote = 'ذروة مدّ وجزر قمرية! من أقوى أيام الشهر للصيد، خصوصاً الفجر والغروب.'; }
+      else if (age < 5.5) { name = 'هلال متزايد'; solunarPower = 0.78; fishNote = 'نشاط جيد جداً قبل الغروب وبداية الليل مع زيادة المد تدريجياً.'; }
+      else if (age < 9.2) { name = 'تربيع أول'; solunarPower = 0.68; fishNote = 'مد متوازن — التزم بالفجر والغروب وفترات عبور القمر.'; }
+      else if (age < 12.9) { name = 'أحدب متزايد'; solunarPower = 0.80; fishNote = 'نشاط السمك بيتحسن ليلاً مع اقتراب البدر.'; }
+      else if (age < 16.6) { name = 'بدر مكتمل'; solunarPower = 0.96; fishNote = 'ذروة البدر! مدّ عالي ونشاط قوي جداً ليلاً وفجراً (القاروص والدنيس).'; }
+      else if (age < 20.3) { name = 'أحدب متناقص'; solunarPower = 0.80; fishNote = 'أكل السمك جيد جداً في ساعات الفجر والصباح الباكر.'; }
+      else if (age < 24.0) { name = 'تربيع أخير'; solunarPower = 0.66; fishNote = 'تيار أهدأ — مثالي للغماز والبوري وحواجز بلطيم.'; }
+      else { name = 'هلال متناقص'; solunarPower = 0.82; fishNote = 'بداية تحرك قوية نحو المحاق — ركّز على الفجر والشروق.'; }
+
+      // Approximate moon transit hour (solar noon ~12:00 + 50.47min/day * age)
+      const transitRaw = (12.0 + (age * 24) / synodic) % 24;
+      const underfootRaw = (transitRaw + 12) % 24;
+      const moonriseRaw = (transitRaw - 5.9 + 24) % 24;
+      const moonsetRaw = (transitRaw + 5.9) % 24;
+
+      return {
+        age: Number(age.toFixed(1)),
+        phaseFrac,
+        illumination,
+        name,
+        solunarPower,
+        fishNote,
+        transit: transitRaw,
+        underfoot: underfootRaw,
+        moonrise: moonriseRaw,
+        moonset: moonsetRaw
+      };
+    }
+
+    function getSunTimes(dateObj) {
+      // Simplified NOAA sunrise/sunset for Baltim lat 31.594, lon 31.113, UTC+2
+      const start = new Date(Date.UTC(dateObj.getUTCFullYear(), 0, 0));
+      const doy = Math.floor((Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) - start.getTime()) / 86400000);
+      const gamma = (2 * Math.PI / 365) * (doy - 1);
+      const eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+      const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+      const latRad = BALTIM_LAT * Math.PI / 180;
+      const ha = Math.acos(Math.cos(90.833 * Math.PI / 180) / (Math.cos(latRad) * Math.cos(decl)) - Math.tan(latRad) * Math.tan(decl)) * 180 / Math.PI;
+      const sunriseMin = 720 - 4 * (BALTIM_LON + ha) - eqtime + TZ_OFFSET * 60;
+      const sunsetMin = 720 - 4 * (BALTIM_LON - ha) - eqtime + TZ_OFFSET * 60;
+      return {
+        sunrise: (sunriseMin / 60),
+        sunset: (sunsetMin / 60)
+      };
+    }
+
+    function fmtHourAr(h) {
+      const norm = ((h % 24) + 24) % 24;
+      let hrs = Math.floor(norm);
+      let mins = Math.round((norm - hrs) * 60);
+      if (mins === 60) { hrs = (hrs + 1) % 24; mins = 0; }
+      const suffix = hrs >= 12 ? 'م' : 'ص';
+      const h12 = hrs % 12 === 0 ? 12 : hrs % 12;
+      return `${h12}:${String(mins).padStart(2, '0')} ${suffix}`;
+    }
+
+    function degToDirInfo(deg) {
+      const dirs = [
+        { code: 'N', ar: 'بحري (شمالي)', tip: 'رياح بحري ممتازة: بتنزل المية نظيفة وتنشّط القاروص والبوري.' },
+        { code: 'NE', ar: 'شرقي بحري (شالوق)', tip: 'اتجاه مريح لحواجز بلطيم وجمصة والمنصورة الجديدة.' },
+        { code: 'E', ar: 'شرقي (كوس)', tip: 'غالباً بيجيب مية رايقة نسبياً — ركّز على الغماز والدنيس.' },
+        { code: 'SE', ar: 'قبلي شرقي', tip: 'رياح دافئة — الصيد أفضل الفجر قبل ما الهوا يشد.' },
+        { code: 'S', ar: 'قبلي (جنوبي)', tip: 'بترمي الموج بعيد عن الشط؛ ممتازة لهدوء المياه الشاطئية.' },
+        { code: 'SW', ar: 'غربي قبلي', tip: 'علامة نوة شتوية محتملة — تابع الضغط والموج وخليك في البوغاز.' },
+        { code: 'W', ar: 'غربي (ملّاح)', tip: 'بيرفع الموج ويعكّر المية — رائع للقاروص داخل الميناء والحواجز.' },
+        { code: 'NW', ar: 'غربي بحري (شهيلي)', tip: 'اتجاه الصيادين المفضل في بلطيم لو السرعة تحت 13 عقدة!' }
+      ];
+      return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+    }
+
+    // =========================================================================
+    // 3. SEED FORECAST DATA (ANCHORED TO REAL WINDFINDER BALTIM DEC 28–29 2026)
+    // =========================================================================
+    function buildSeedDays() {
+      // Dec 28 & 29 use exact Windfinder GFS figures for Baltim!
+      // Dec 30 – Jan 3 reflect post-storm Mediterranean stabilization clearly tagged as offline estimate until live refresh.
+      const defs = [
+        {
+          date: '2026-12-28', dayName: 'الاثنين', dataKind: 'Windfinder (GFS بلطيم)',
+          tempMin: 15, tempMax: 18, seaTemp: 19.0, rainMm: 6.3, cloudPct: 45,
+          pressure: 1015, pressureTrend: 'rising', pressureNote: 'صاعد بقوة من 1012 إلى 1019 hPa',
+          windAvg: 15.6, windGust: 27, windDeg: 273, waveAvg: 1.48, waveMax: 1.7, wavePeriod: 6.5, waveDeg: 307,
+          hourlyWind: [22,22,22,20,19,19,18,18,18,18,18,18,17,16,16,14,13,12,11,10,10,10,10,10],
+          hourlyWave: [1.7,1.7,1.7,1.7,1.7,1.7,1.6,1.6,1.6,1.5,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.3,1.3,1.3],
+          hourlyRain: [1.4,1.4,1.4,1.3,1.3,1.3,1.0,1.0,1.0,0.9,0.9,0.9,0.8,0.8,0.8,0.2,0.0,0.0,0.0,0.0,0.0,0.9,0.9,0.9]
+        },
+        {
+          date: '2026-12-29', dayName: 'الثلاثاء', dataKind: 'Windfinder (GFS بلطيم)',
+          tempMin: 15, tempMax: 16, seaTemp: 18.8, rainMm: 6.4, cloudPct: 70,
+          pressure: 1018, pressureTrend: 'steady', pressureNote: 'مستقر 1017 – 1019 hPa (ممتاز)',
+          windAvg: 9.0, windGust: 13, windDeg: 254, waveAvg: 1.06, waveMax: 1.3, wavePeriod: 6.4, waveDeg: 319,
+          hourlyWind: [10,9,9,9,9,9,9,9,9,11,12,12,11,10,10,8,7,7,8,9,9,8,7,7],
+          hourlyWave: [1.3,1.3,1.3,1.2,1.2,1.2,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.0,1.0,1.0,0.9,0.9,0.9,0.8,0.8,0.8],
+          hourlyRain: [0.7,0.7,0.7,0.9,0.9,0.9,0.6,0.6,0.6,0.7,0.7,0.7,0.6,0.6,0.6,0.9,0.9,0.9,0.5,0.5,0.5,1.0,1.0,1.0]
+        },
+        {
+          date: '2026-12-30', dayName: 'الأربعاء', dataKind: 'تقدير موسمي (اضغط تحديث للربط المباشر)',
+          tempMin: 14, tempMax: 19, seaTemp: 18.6, rainMm: 0.4, cloudPct: 28,
+          pressure: 1020, pressureTrend: 'rising', pressureNote: 'صاعد بعد المطر إلى 1020 hPa (ذهبي!)',
+          windAvg: 7.5, windGust: 11, windDeg: 315, waveAvg: 0.72, waveMax: 0.9, wavePeriod: 5.8, waveDeg: 325,
+          hourlyWind: [7,6,6,6,6,7,7,7,8,8,9,9,9,8,8,7,7,6,6,6,7,7,7,6],
+          hourlyWave: [0.85,0.85,0.8,0.8,0.8,0.75,0.75,0.75,0.7,0.7,0.7,0.7,0.7,0.65,0.65,0.65,0.65,0.65,0.6,0.6,0.6,0.6,0.6,0.6],
+          hourlyRain: Array(24).fill(0)
+        },
+        {
+          date: '2026-12-31', dayName: 'الخميس', dataKind: 'تقدير موسمي (اضغط تحديث للربط المباشر)',
+          tempMin: 13, tempMax: 19, seaTemp: 18.5, rainMm: 0.0, cloudPct: 18,
+          pressure: 1021, pressureTrend: 'steady', pressureNote: 'ثابت ومرتفع 1021 hPa — السمك مستقر وبياكل',
+          windAvg: 6.2, windGust: 9, windDeg: 340, waveAvg: 0.55, waveMax: 0.7, wavePeriod: 5.4, waveDeg: 335,
+          hourlyWind: [6,5,5,5,5,5,6,6,6,7,7,7,7,7,6,6,5,5,5,5,6,6,6,6],
+          hourlyWave: [0.6,0.6,0.6,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.55,0.55,0.55],
+          hourlyRain: Array(24).fill(0)
+        },
+        {
+          date: '2027-01-01', dayName: 'الجمعة', dataKind: 'تقدير موسمي (اضغط تحديث للربط المباشر)',
+          tempMin: 14, tempMax: 20, seaTemp: 18.4, rainMm: 0.0, cloudPct: 22,
+          pressure: 1019, pressureTrend: 'steady', pressureNote: 'مستقر 1019 hPa — أجواء عطلة ممتازة',
+          windAvg: 8.4, windGust: 12, windDeg: 325, waveAvg: 0.78, waveMax: 0.95, wavePeriod: 5.9, waveDeg: 320,
+          hourlyWind: [7,7,7,7,7,7,8,8,8,9,10,10,10,10,9,8,8,7,7,7,7,8,8,8],
+          hourlyWave: [0.65,0.65,0.65,0.7,0.7,0.7,0.75,0.75,0.75,0.8,0.85,0.85,0.85,0.85,0.8,0.8,0.8,0.75,0.75,0.75,0.75,0.8,0.8,0.8],
+          hourlyRain: Array(24).fill(0)
+        },
+        {
+          date: '2027-01-02', dayName: 'السبت', dataKind: 'تقدير موسمي (اضغط تحديث للربط المباشر)',
+          tempMin: 14, tempMax: 18, seaTemp: 18.3, rainMm: 1.8, cloudPct: 58,
+          pressure: 1014, pressureTrend: 'falling', pressureNote: 'هبوط تدريجي إلى 1014 hPa (بداية تغير هوا)',
+          windAvg: 12.8, windGust: 19, windDeg: 285, waveAvg: 1.18, waveMax: 1.4, wavePeriod: 6.3, waveDeg: 305,
+          hourlyWind: [10,10,11,11,11,12,12,13,14,15,15,15,14,14,13,12,12,12,11,11,12,13,13,13],
+          hourlyWave: [0.9,0.95,1.0,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.35,1.35,1.3,1.25,1.2,1.2,1.15,1.15,1.15,1.2,1.25,1.25,1.25],
+          hourlyRain: [0,0,0,0,0,0,0.2,0.2,0.2,0.3,0.3,0.3,0.2,0,0,0,0,0,0.1,0,0,0,0,0]
+        },
+        {
+          date: '2027-01-03', dayName: 'الأحد', dataKind: 'تقدير موسمي (اضغط تحديث للربط المباشر)',
+          tempMin: 13, tempMax: 17, seaTemp: 18.1, rainMm: 3.5, cloudPct: 68,
+          pressure: 1016, pressureTrend: 'rising', pressureNote: 'بدء تحسن من 1013 إلى 1016 hPa',
+          windAvg: 14.5, windGust: 22, windDeg: 295, waveAvg: 1.38, waveMax: 1.65, wavePeriod: 6.8, waveDeg: 310,
+          hourlyWind: [16,16,16,15,15,15,15,14,14,14,14,15,15,14,14,13,13,12,12,12,11,11,10,10],
+          hourlyWave: [1.55,1.55,1.5,1.5,1.45,1.45,1.4,1.4,1.4,1.35,1.35,1.35,1.35,1.3,1.3,1.3,1.3,1.25,1.25,1.25,1.2,1.2,1.2,1.2],
+          hourlyRain: [0.5,0.5,0.5,0.4,0.4,0.4,0.3,0.3,0.2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      ];
+
+      return defs.map(enrichDay);
+    }
+
+    // =========================================================================
+    // 4. FISHING SCORING MODEL (CALIBRATED FOR EGYPTIAN MEDITERRANEAN COAST)
+    // =========================================================================
+    function computeHourScore(hour, wave, wind, rain, moon, sun) {
+      // Base wave score
+      let waveS = 0.85;
+      if (wave <= 0.45) waveS = 0.78;
+      else if (wave <= 0.95) waveS = 1.00;
+      else if (wave <= 1.25) waveS = 0.82;
+      else if (wave <= 1.55) waveS = 0.54;
+      else waveS = 0.30;
+
+      // Wind score
+      let windS = 0.85;
+      if (wind <= 5) windS = 0.86;
+      else if (wind <= 11) windS = 1.00;
+      else if (wind <= 15) windS = 0.74;
+      else if (wind <= 19) windS = 0.50;
+      else windS = 0.28;
+
+      // Solunar boost (Major: transit / underfoot ±1h; Minor: moonrise / moonset ±0.6h)
+      const distCirc = (a, b) => {
+        const d = Math.abs(a - b);
+        return Math.min(d, 24 - d);
+      };
+      let solS = 0.45;
+      if (distCirc(hour + 0.5, moon.transit) <= 1.15 || distCirc(hour + 0.5, moon.underfoot) <= 1.15) {
+        solS = 0.98 * moon.solunarPower + 0.08;
+      } else if (distCirc(hour + 0.5, moon.moonrise) <= 0.75 || distCirc(hour + 0.5, moon.moonset) <= 0.75) {
+        solS = 0.78 * moon.solunarPower + 0.06;
+      }
+
+      // Light (dawn/dusk golden hours)
+      let lightS = 0.52;
+      const dRise = distCirc(hour + 0.5, sun.sunrise);
+      const dSet = distCirc(hour + 0.5, sun.sunset);
+      if (dRise <= 1.2 || dSet <= 1.2) lightS = 1.0;
+      else if (dRise <= 2.3 || dSet <= 2.3) lightS = 0.78;
+      else if (hour >= 11 && hour <= 14) lightS = 0.46;
+
+      // Rain/comfort penalty (light drizzle actually helps turbidity slightly, heavy rain hurts)
+      const rainS = rain > 1.2 ? 0.78 : rain > 0.3 ? 0.94 : 1.0;
+
+      const raw = (waveS * 0.32 + windS * 0.22 + solS * 0.26 + lightS * 0.20) * rainS * 100;
+      return Math.max(18, Math.min(98, Math.round(raw)));
+    }
+
+    function enrichDay(day) {
+      const dObj = new Date(day.date + 'T12:00:00');
+      const moon = getMoonData(dObj);
+      const sun = getSunTimes(dObj);
+      const windInfo = degToDirInfo(day.windDeg);
+
+      const hourlyScores = [];
+      for (let h = 0; h < 24; h++) {
+        hourlyScores.push(computeHourScore(h, day.hourlyWave[h], day.hourlyWind[h], day.hourlyRain[h], moon, sun));
+      }
+
+      // Overall day score combines best conditions + average comfort + pressure + moon
+      const top6Avg = [...hourlyScores].sort((a, b) => b - a).slice(0, 6).reduce((s, v) => s + v, 0) / 6;
+      let pressureBonus = day.pressureTrend === 'rising' ? 6 : day.pressureTrend === 'steady' ? 4 : -4;
+      if (day.pressure >= 1018 && day.pressure <= 1025) pressureBonus += 3;
+      const windBonus = day.windAvg <= 11 ? 4 : day.windAvg <= 14 ? 0 : -6;
+      const waveBonus = day.waveAvg <= 0.95 ? 5 : day.waveAvg <= 1.25 ? 1 : day.waveAvg <= 1.55 ? -7 : -14;
+      const moonBonus = (moon.solunarPower - 0.72) * 16;
+
+      const avg24 = hourlyScores.reduce((s, v) => s + v, 0) / 24;
+      const baseBlend = top6Avg * 0.58 + avg24 * 0.30;
+      const score = Math.max(25, Math.min(95, Math.round(baseBlend + pressureBonus + windBonus + waveBonus + moonBonus + 2)));
+
+      let verdict = 'صعب — بحر عالي';
+      let tone = 'error';
+      let advice = 'الموج والرياح عالية على الشواطئ المفتوحة. خليك داخل بوغاز وميناء البرلس أو تحت الكوبري لأمانك ولصيد أفضل.';
+      if (score >= 82) {
+        verdict = 'ممتاز للصيد 🔥';
+        tone = 'success';
+        advice = 'يوم ذهبي بكل المقاييس! الموج هادي، الضغط ممتاز، والسمك بياكل بثقة. استغّل الفجر والغروب في بلطيم أو جمصة أو البوغاز.';
+      } else if (score >= 70) {
+        verdict = 'جيد جداً للصيد';
+        tone = 'primary';
+        advice = 'ظروف ممتازة لمعظم الأماكن. ركّز على فترات المد والفجر، خصوصاً للقاروص والدنيس والبوري.';
+      } else if (score >= 54) {
+        verdict = 'متوسط — اختار مكان محمي';
+        tone = 'warning';
+        advice = 'فيه حركة موج أو هوا متقطعة. أفضل اختيار النهارده الحواجز المحمية وميناء البرلس، خصوصاً ساعات الهدوء المسائية.';
+      }
+
+      // Build explicit key windows
+      const windows = [
+        {
+          type: 'major',
+          label: 'فترة ذهبية كبرى (عبور القمر)',
+          start: (moon.transit - 1 + 24) % 24,
+          end: (moon.transit + 1) % 24,
+          fish: 'قاروص • دنيس • لوت',
+          rating: moon.solunarPower >= 0.85 ? 'قوية جداً' : 'قوية'
+        },
+        {
+          type: 'major',
+          label: 'فترة ذهبية ليلية (تحت الأفق)',
+          start: (moon.underfoot - 1 + 24) % 24,
+          end: (moon.underfoot + 1) % 24,
+          fish: 'قاروص ليلي • دنيس • شفش',
+          rating: moon.solunarPower >= 0.85 ? 'قوية جداً' : 'جيدة جداً'
+        },
+        {
+          type: 'minor',
+          label: 'الفجر والشروق (فترة الصيادين)',
+          start: Math.max(0, sun.sunrise - 0.8),
+          end: Math.min(23.9, sun.sunrise + 1.2),
+          fish: 'قاروص • بوري • نقط',
+          rating: 'ممتازة دائماً'
+        },
+        {
+          type: 'minor',
+          label: 'ما قبل الغروب وأول الليل',
+          start: Math.max(0, sun.sunset - 1.2),
+          end: Math.min(23.9, sun.sunset + 0.9),
+          fish: 'دنيس • شراغيش • مرمار • قاروص',
+          rating: 'ممتازة دائماً'
+        }
+      ];
+
+      // Determine active species for the day
+      const activeSpecies = [];
+      if (day.waveAvg >= 0.85 || day.rainMm >= 1) activeSpecies.push('قاروص (ذروة في المية المتقلبة!)');
+      else activeSpecies.push('قاروص');
+      if (day.waveAvg <= 1.15) activeSpecies.push('دنيس');
+      if (day.windAvg <= 13) activeSpecies.push('بوري وطوبار');
+      if (day.waveAvg <= 1.35) activeSpecies.push('نقط / شفش');
+      if (day.pressureTrend !== 'falling') activeSpecies.push('شراغيش ومرمار');
+      if (day.waveAvg >= 1.1) activeSpecies.push('لوت (بوغاز البرلس)');
+
+      return {
+        ...day,
+        moon,
+        sun,
+        windInfo,
+        hourlyScores,
+        score,
+        verdict,
+        tone,
+        advice,
+        windows,
+        activeSpecies
+      };
+    }
+
+    function scoreSpotForDay(spot, day) {
+      let s = day.score * 0.62 + 23;
+      // High wave handling depends on spot shelter
+      if (day.waveAvg > 1.2) {
+        const penalty = (day.waveAvg - 1.0) * 32 * (1 - spot.shelter);
+        s -= penalty;
+        s += spot.shelter * 18;
+      } else if (day.waveAvg <= 0.85 && spot.category === 'beach') {
+        s += 9; // Open beaches shine when sea calms down!
+      }
+      // Wind direction bonus
+      if (spot.bestWindDirs.includes(day.windInfo.code)) s += 6;
+      else s -= 3;
+      // Wind speed impact on exposed beaches
+      if (day.windAvg > 13 && spot.shelter < 0.7) s -= (day.windAvg - 12) * 1.4;
+      // Turbidity / rain bonus (sea bass near outlets & harbors!)
+      if (day.rainMm >= 1) s += (spot.turbidityBonus - 0.65) * 14;
+      // Local Mediterranean spot affinities
+      if (day.waveAvg >= 0.7 && day.waveAvg <= 1.05 && spot.id === 'baltim-resort') s += 4;
+      if (day.waveAvg <= 0.65 && spot.id === 'new-mansoura') s += 5;
+      if (day.waveAvg >= 0.65 && day.waveAvg <= 0.9 && day.windInfo.code === 'NW' && spot.id === 'qalabsho') s += 5;
+      if (day.waveAvg >= 0.85 && day.waveAvg <= 1.2 && spot.id === 'gamasa-tongue') s += 4;
+      if (day.waveAvg >= 1.3 && spot.id === 'burullus-harbor') s += 7;
+      if (day.waveAvg >= 1.4 && spot.id === 'burullus-bridge') s += 8;
+      if (day.pressureTrend === 'rising' && day.waveAvg <= 0.85 && spot.id === 'baltim-resort') s += 3;
+
+      const finalScore = Math.max(25, Math.min(95, Math.round(s)));
+
+      let reason = '';
+      if (day.waveAvg >= 1.35 && spot.shelter >= 0.85) {
+        reason = 'اختيار ذكي جداً النهارده: مكان محمي من الموج العالي والسمك بيلجأ ليه.';
+      } else if (day.waveAvg >= 1.35 && spot.shelter < 0.65) {
+        reason = 'الموج عالي ومكشوف النهارده — يفضّل تأجيله أو الحذر الشديد واختيار البوغاز.';
+      } else if (day.waveAvg <= 0.85 && spot.category === 'beach') {
+        reason = 'البحر نايم ومناسب جداً للحدّاف من الشط والحواجز النهارده!';
+      } else if (day.rainMm >= 1 && spot.turbidityBonus >= 0.85) {
+        reason = 'تعكير المية الخفيف بعد المطر بيرفع فرص القاروص هنا جداً.';
+      } else if (spot.bestWindDirs.includes(day.windInfo.code)) {
+        reason = `اتجاه الرياح (${day.windInfo.ar}) مناسب تماماً للمكان ده.`;
+      } else {
+        reason = 'أداء متوازن النهارده — ركّز على أوقات الفجر والغروب والزوايا الهادية.';
+      }
+
+      return { ...spot, dayScore: finalScore, reason };
+    }
+
+    // =========================================================================
+    // 5. STATE & PERSISTENCE
+    // =========================================================================
+    const STORE_KEYS = {
+      days: 'baltim_days_v1',
+      baseline: 'baltim_baseline_v1',
+      alerts: 'baltim_alerts_v1',
+      rules: 'baltim_rules_v1',
+      favs: 'baltim_favs_v1',
+      logs: 'baltim_logs_v1',
+      source: 'baltim_source_v1',
+      updated: 'baltim_updated_v1'
+    };
+
+    const loadJSON = (k, fallback) => {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    };
+    const saveJSON = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    };
+
+    let state = {
+      activeTab: 'today',
+      selectedDayIdx: 0,
+      selectedSpotId: null,
+      spotFilter: 'all',
+      selectedHour: null,
+      days: [],
+      sourceLabel: 'بيانات Windfinder الفعلية (28–29 ديسمبر) + تقدير موسمي محلي لباقي الأسبوع',
+      sourceType: 'seed', // 'live' | 'seed' | 'simulated'
+      lastUpdated: '28 ديسمبر 2026 — 18:34 م',
+      rules: loadJSON(STORE_KEYS.rules, { minScore: 75, maxWave: 1.5, notifyOnChange: true, reminderTime: '20:00' }),
+      favs: loadJSON(STORE_KEYS.favs, ['burullus-harbor', 'baltim-resort']),
+      logs: loadJSON(STORE_KEYS.logs, []),
+      alerts: loadJSON(STORE_KEYS.alerts, [])
+    };
+
+    function initState() {
+      const savedDays = loadJSON(STORE_KEYS.days, null);
+      if (savedDays && Array.isArray(savedDays) && savedDays.length === 7) {
+        state.days = savedDays.map(d => enrichDay(d));
+        state.sourceLabel = loadJSON(STORE_KEYS.source, state.sourceLabel);
+        state.lastUpdated = loadJSON(STORE_KEYS.updated, state.lastUpdated);
+      } else {
+        state.days = buildSeedDays();
+        saveJSON(STORE_KEYS.baseline, state.days.map(d => ({ date: d.date, dayName: d.dayName, score: d.score, waveAvg: d.waveAvg })));
+      }
+
+      if (!state.alerts || state.alerts.length === 0) {
+        const best = getBestDay();
+        state.alerts = [
+          {
+            id: 'init-1',
+            read: false,
+            type: 'best',
+            title: `أفضل يوم هذا الأسبوع: ${best.dayName} (${best.score}%)`,
+            body: `الموج المتوقع ${best.waveAvg.toFixed(1)} م والرياح ${Math.round(best.windAvg)} عقدة — فرصة ممتازة لـ ${best.activeSpecies.slice(0,3).join('، ')}.`,
+            time: 'الآن'
+          },
+          {
+            id: 'init-2',
+            read: false,
+            type: 'wave',
+            title: 'تنبيه موج عالي اليوم الاثنين (1.7 م)',
+            body: 'الرياح الغربية نشطة صباحاً قبل ما تهدى آخر اليوم. ننصحك بالصيد في بوغاز وميناء برج البرلس أو تحت الكوبري.',
+            time: 'اليوم'
+          }
+        ];
+        saveJSON(STORE_KEYS.alerts, state.alerts);
+      }
+
+      // Set default log date to first day
+      const dateInput = document.getElementById('log-date');
+      if (dateInput) dateInput.value = state.days[0].date;
+    }
+
+    function getBestDay() {
+      return state.days.reduce((best, cur) => cur.score > best.score ? cur : best, state.days[0]);
+    }
+
+    // =========================================================================
+    // 6. SVG HELPERS (MOON PHASE, WIND COMPASS, RADIAL GAUGE, HOURLY CHART, MAP)
+    // =========================================================================
+    function renderMoonSVG(phaseFrac, size = 44) {
+      const r = 18, cx = 22, cy = 22;
+      // Draw illuminated disk using ellipse sweep
+      const p = phaseFrac; // 0 new, 0.25 1st qtr, 0.5 full, 0.75 last qtr
+      const cosP = Math.cos(p * 2 * Math.PI);
+      const rx = Math.abs(cosP) * r;
+      const rightLit = p <= 0.5;
+      let path = '';
+      if (p < 0.03 || p > 0.97) {
+        path = ''; // New moon dark
+      } else if (Math.abs(p - 0.5) < 0.03) {
+        path = `M ${cx} ${cy-r} A ${r} ${r} 0 1 0 ${cx} ${cy+r} A ${r} ${r} 0 1 0 ${cx} ${cy-r}`;
+      } else if (rightLit) {
+        const sweepInner = cosP > 0 ? 0 : 1;
+        path = `M ${cx} ${cy-r} A ${r} ${r} 0 0 1 ${cx} ${cy+r} A ${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy-r}`;
+      } else {
+        const sweepInner = cosP > 0 ? 1 : 0;
+        path = `M ${cx} ${cy-r} A ${r} ${r} 0 0 0 ${cx} ${cy+r} A ${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy-r}`;
+      }
+      return `
+        <svg viewBox="0 0 44 44" width="${size}" height="${size}" class="shrink-0" aria-hidden="true">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="color-mix(in srgb, var(--foreground) 16%, var(--card))" stroke="var(--border)" stroke-width="1.2"/>
+          ${path ? `<path d="${path}" fill="#f5c451"/>` : ''}
+        </svg>`;
+    }
+
+    function renderCompassSVG(deg, size = 44) {
+      return `
+        <svg viewBox="0 0 48 48" width="${size}" height="${size}" class="shrink-0" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" fill="color-mix(in srgb, var(--primary) 8%, var(--card))" stroke="var(--border)" stroke-width="1.4"/>
+          <text x="24" y="10" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted-foreground)">N</text>
+          <text x="24" y="43" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted-foreground)">S</text>
+          <text x="41" y="27" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted-foreground)">E</text>
+          <text x="7" y="27" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted-foreground)">W</text>
+          <g transform="rotate(${deg + 180} 24 24)">
+            <path d="M24 9 L28.5 28 L24 24.5 L19.5 28 Z" fill="var(--primary)"/>
+          </g>
+          <circle cx="24" cy="24" r="2.2" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5"/>
+        </svg>`;
+    }
+
+    function renderGaugeSVG(score, tone) {
+      const colorVar = tone === 'success' ? 'var(--success)' : tone === 'primary' ? 'var(--primary)' : tone === 'warning' ? 'var(--warning)' : 'var(--error)';
+      const r = 42;
+      const c = 2 * Math.PI * r;
+      const dash = (score / 100) * c;
+      return `
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+            <circle cx="50" cy="50" r="${r}" fill="none" stroke="color-mix(in srgb, var(--foreground) 11%, transparent)" stroke-width="9"/>
+            <circle cx="50" cy="50" r="${r}" fill="none" stroke="${colorVar}" stroke-width="9" stroke-linecap="round"
+                    stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-none" style="color:${colorVar}">${score}</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium mt-0.5">من 100</span>
+          </div>
+        </div>`;
+    }
+
+    function renderHourlyChartSVG(day) {
+      const W = 620, H = 195, padL = 32, padR = 14, padT = 22, padB = 30;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+      const xOf = h => padL + (h / 23) * innerW;
+      const yOf = s => padT + ((100 - s) / 100) * innerH;
+
+      // Shade windows (major/minor)
+      let bands = '';
+      day.windows.forEach(w => {
+        const fill = w.type === 'major'
+          ? 'color-mix(in srgb, var(--success) 20%, transparent)'
+          : 'color-mix(in srgb, var(--primary) 16%, transparent)';
+        if (w.start <= w.end) {
+          const x1 = xOf(w.start), x2 = xOf(Math.min(23, w.end));
+          bands += `<rect x="${x1.toFixed(1)}" y="${padT}" width="${Math.max(4, x2 - x1).toFixed(1)}" height="${innerH}" rx="4" fill="${fill}"/>`;
+        } else {
+          const x1 = xOf(w.start), x2 = xOf(23);
+          bands += `<rect x="${x1.toFixed(1)}" y="${padT}" width="${Math.max(4, x2 - x1).toFixed(1)}" height="${innerH}" rx="4" fill="${fill}"/>`;
+          const x3 = xOf(0), x4 = xOf(w.end);
+          bands += `<rect x="${x3.toFixed(1)}" y="${padT}" width="${Math.max(4, x4 - x3).toFixed(1)}" height="${innerH}" rx="4" fill="${fill}"/>`;
+        }
+      });
+
+      // Grid lines
+      const grid = [25, 50, 75, 100].map(val => {
+        const y = yOf(val);
+        return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+                <text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${val}</text>`;
+      }).join('');
+
+      // Smooth path
+      const pts = day.hourlyScores.map((s, h) => ({ x: xOf(h), y: yOf(s), s, h }));
+      let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const prev = pts[i - 1], cur = pts[i];
+        const cx = (prev.x + cur.x) / 2;
+        lineD += ` C ${cx.toFixed(1)} ${prev.y.toFixed(1)}, ${cx.toFixed(1)} ${cur.y.toFixed(1)}, ${cur.x.toFixed(1)} ${cur.y.toFixed(1)}`;
+      }
+      const areaD = `${lineD} L ${pts[23].x.toFixed(1)} ${padT + innerH} L ${pts[0].x.toFixed(1)} ${padT + innerH} Z`;
+
+      // Sunrise / sunset markers
+      const srX = xOf(day.sun.sunrise);
+      const ssX = xOf(day.sun.sunset);
+      const sunMarkers = `
+        <line x1="${srX.toFixed(1)}" y1="${padT}" x2="${srX.toFixed(1)}" y2="${padT+innerH}" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <text x="${srX.toFixed(1)}" y="${padT-6}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--warning)">شروق</text>
+        <line x1="${ssX.toFixed(1)}" y1="${padT}" x2="${ssX.toFixed(1)}" y2="${padT+innerH}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <text x="${ssX.toFixed(1)}" y="${padT-6}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)">غروب</text>`;
+
+      // X-axis labels
+      const xLabels = [0, 3, 6, 9, 12, 15, 18, 21, 23].map(h => {
+        const lbl = h === 0 ? '12ص' : h < 12 ? `${h}ص` : h === 12 ? '12م' : `${h-12}م`;
+        return `<text x="${xOf(h).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${lbl}</text>`;
+      }).join('');
+
+      // Interactive hit points
+      const dots = pts.map(p => {
+        const active = state.selectedHour === p.h;
+        return `<g class="cursor-pointer" onclick="selectHour(${p.h})">
+          <rect x="${(p.x - 12).toFixed(1)}" y="${padT}" width="24" height="${innerH}" fill="transparent"/>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 6 : 3.2}"
+                  fill="${active ? 'var(--primary)' : 'var(--card)'}" stroke="var(--primary)" stroke-width="2"/>
+        </g>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto" role="img" aria-label="منحنى نشاط الصيد على مدار 24 ساعة">
+          <defs>
+            <linearGradient id="actGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          ${grid}
+          ${bands}
+          ${sunMarkers}
+          <path d="${areaD}" fill="url(#actGrad)"/>
+          <path d="${lineD}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+          ${dots}
+          ${xLabels}
+        </svg>`;
+    }
+
+    function renderCoastalMapSVG(rankedSpots) {
+      const W = 640, H = 156;
+      const pinColor = s => s >= 80 ? 'var(--success)' : s >= 68 ? 'var(--primary)' : s >= 55 ? 'var(--warning)' : 'var(--error)';
+
+      const pins = rankedSpots.map((spot, idx) => {
+        const isSel = state.selectedSpotId === spot.id;
+        const col = pinColor(spot.dayScore);
+        const labelY = spot.mapY > 70 ? spot.mapY + 26 : spot.mapY - 18;
+        return `
+          <g class="map-pin" onclick="selectSpotFromMap('${spot.id}')">
+            ${isSel ? `<circle cx="${spot.mapX}" cy="${spot.mapY}" r="18" fill="${col}" fill-opacity="0.22"/>` : ''}
+            <circle cx="${spot.mapX}" cy="${spot.mapY}" r="${idx === 0 ? 12 : 10}" fill="${col}" stroke="var(--card)" stroke-width="2.4"/>
+            <text x="${spot.mapX}" y="${spot.mapY + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${idx + 1}</text>
+            <text x="${spot.mapX}" y="${labelY}" text-anchor="middle" font-size="11" font-weight="${isSel || idx===0 ? '700' : '600'}" fill="var(--foreground)">${spot.shortName}</text>
+          </g>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[560px] h-auto rounded-xl border border-[var(--border)]" style="background: color-mix(in srgb, var(--primary) 10%, var(--card));" role="img" aria-label="خريطة أماكن الصيد من برج البرلس إلى المنصورة الجديدة">
+          <!-- Mediterranean Sea label -->
+          <text x="320" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">البحر الأبيض المتوسط</text>
+          <text x="26" y="18" text-anchor="start" font-size="11" fill="var(--muted-foreground)">غرب ←</text>
+          <text x="614" y="18" text-anchor="end" font-size="11" fill="var(--muted-foreground)">→ شرق</text>
+
+          <!-- Lake Burullus stylized shape -->
+          <path d="M 38 92 Q 95 76 156 96 Q 190 120 128 140 Q 52 142 38 92 Z"
+                fill="color-mix(in srgb, var(--primary) 24%, transparent)" stroke="var(--primary)" stroke-opacity="0.4" stroke-width="1"/>
+          <text x="108" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">بحيرة البرلس</text>
+
+          <!-- Coastline Landmass -->
+          <path d="M 0 64 Q 60 52 115 56 Q 170 40 232 38 Q 305 46 382 74 Q 454 88 522 78 Q 585 72 640 74 L 640 156 L 0 156 Z"
+                fill="color-mix(in srgb, var(--warning) 16%, var(--background))" stroke="var(--primary)" stroke-width="2" stroke-opacity="0.55"/>
+
+          <!-- Coastal Road line -->
+          <path d="M 10 88 Q 160 66 250 62 Q 360 80 460 104 Q 550 98 630 96"
+                fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+          <text x="398" y="128" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">الطريق الدولي الساحلي</text>
+
+          <!-- Spots Connector -->
+          ${pins}
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 7. RENDER FUNCTIONS
+    // =========================================================================
+    function toneBadgeClass(tone) {
+      return tone === 'success' ? 'soft-badge-success' : tone === 'primary' ? 'soft-badge-primary' : tone === 'warning' ? 'soft-badge-warning' : 'soft-badge-error';
+    }
+    function scoreTone(s) {
+      return s >= 82 ? 'success' : s >= 70 ? 'primary' : s >= 54 ? 'warning' : 'error';
+    }
+
+    function renderAll() {
+      // Status bar
+      const dot = document.getElementById('source-dot');
+      dot.style.background = state.sourceType === 'live' ? 'var(--success)' : state.sourceType === 'simulated' ? 'var(--primary)' : 'var(--warning)';
+      document.getElementById('source-label').textContent = state.sourceLabel;
+      document.getElementById('last-updated').textContent = state.lastUpdated;
+
+      // Unread badge
+      const unread = state.alerts.filter(a => !a.read).length;
+      const badge = document.getElementById('alert-badge');
+      badge.textContent = unread;
+      badge.style.display = unread > 0 ? 'flex' : 'none';
+
+      renderTodayTab();
+      renderSpotsTab();
+      renderAlertsTab();
+      renderGuideTab();
+    }
+
+    function renderTodayTab() {
+      const day = state.days[state.selectedDayIdx];
+      const rankedSpots = COAST_SPOTS.map(sp => scoreSpotForDay(sp, day)).sort((a, b) => b.dayScore - a.dayScore);
+      const topSpot = rankedSpots[0];
+      const bestDay = getBestDay();
+
+      // Best golden window
+      const bestHourVal = Math.max(...day.hourlyScores);
+      const bestHour = day.hourlyScores.indexOf(bestHourVal);
+
+      // Format date Arabic
+      const dObj = new Date(day.date + 'T12:00:00');
+      const dateStr = dObj.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+
+      // HERO CARD
+      document.getElementById('hero-card').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+            ${renderGaugeSVG(day.score, day.tone)}
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${toneBadgeClass(day.tone)}">${day.verdict}</span>
+                ${day.date === bestDay.date ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold soft-badge-success">★ أفضل يوم بالأسبوع</span>` : ''}
+              </div>
+              <div class="text-base sm:text-lg font-extrabold text-[var(--foreground)] leading-snug">${day.dayName} ${dateStr}</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${day.advice}</p>
+            </div>
+          </div>
+          <div class="flex sm:flex-col gap-2 shrink-0 sm:w-48 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-r border-[var(--border)] sm:pr-4">
+            <button type="button" onclick="openSpot('${topSpot.id}')" class="btn-hover flex-1 text-right p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">
+              <div class="text-xs text-[var(--muted-foreground)]">أفضل مكان النهارده</div>
+              <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${topSpot.shortName} (${topSpot.dayScore}%)</div>
+            </button>
+            <div class="flex-1 text-right p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">أقوى ساعة صيد</div>
+              <div class="text-xs sm:text-sm font-bold text-[var(--primary)] tabular-nums">${fmtHourAr(bestHour)} (${bestHourVal}%)</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>مصدر توقعات اليوم: <strong class="text-[var(--foreground)]">${day.dataKind}</strong></span>
+          <span>شروق: <strong class="text-[var(--foreground)] tabular-nums">${fmtHourAr(day.sun.sunrise)}</strong> • غروب: <strong class="text-[var(--foreground)] tabular-nums">${fmtHourAr(day.sun.sunset)}</strong></span>
+        </div>
+      `;
+
+      // BEST DAY SUMMARY
+      document.getElementById('best-day-summary').textContent = `الأفضل: ${bestDay.dayName} (${bestDay.score}%)`;
+
+      // 7-DAY STRIP
+      document.getElementById('week-strip').innerHTML = state.days.map((d, i) => {
+        const isSel = i === state.selectedDayIdx;
+        const isBest = d.date === bestDay.date;
+        const dt = new Date(d.date + 'T12:00:00');
+        const shortDate = `${dt.getDate()}/${dt.getMonth() + 1}`;
+        const barCol = d.tone === 'success' ? 'var(--success)' : d.tone === 'primary' ? 'var(--primary)' : d.tone === 'warning' ? 'var(--warning)' : 'var(--error)';
+        return `
+          <button type="button" onclick="selectDay(${i})"
+                  class="btn-hover snap-start shrink-0 w-[108px] sm:w-[116px] text-right p-2.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 ${isSel ? 'day-active' : ''}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-[var(--foreground)]">${d.dayName}</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${shortDate}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-extrabold tabular-nums" style="color:${barCol}">${d.score}%</span>
+              ${renderMoonSVG(d.moon.phaseFrac, 22)}
+            </div>
+            <div class="h-1.5 w-full rounded-full progress-bar-bg overflow-hidden">
+              <div class="h-full rounded-full" style="width:${d.score}%; background:${barCol};"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums truncate">موج ${d.waveAvg.toFixed(1)}م • ${Math.round(d.windAvg)}ع</div>
+            ${isBest ? `<div class="text-xs font-bold text-[var(--success)]">★ الأفضل</div>` : `<div class="text-xs text-[var(--muted-foreground)] truncate">${d.rainMm >= 1 ? 'أمطار' : d.cloudPct > 50 ? 'غائم' : 'صافي'}</div>`}
+          </button>`;
+      }).join('');
+
+      // 24H CHART
+      document.getElementById('times-subtitle').textContent = `منحنى نشاط السمك ليوم ${day.dayName} ${dateStr} — محسوب من الموج والرياح والشمس وحركة القمر`;
+      document.getElementById('hourly-chart-wrap').innerHTML = renderHourlyChartSVG(day);
+      updateHourReadout();
+
+      // WINDOWS GRID
+      document.getElementById('windows-grid').innerHTML = day.windows.map(w => `
+        <div class="p-3 rounded-xl border border-[var(--border)] soft-surface flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${w.type === 'major' ? 'soft-badge-success' : 'soft-badge-primary'}">${w.type === 'major' ? 'ذهبية' : 'ثانوية'}</span>
+              <span class="text-xs font-bold text-[var(--foreground)] truncate">${w.label}</span>
+            </div>
+            <div class="text-sm font-extrabold tabular-nums text-[var(--foreground)]">${fmtHourAr(w.start)} — ${fmtHourAr(w.end)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${w.fish}</div>
+          </div>
+          <span class="text-xs font-semibold text-[var(--primary)] shrink-0">${w.rating}</span>
+        </div>
+      `).join('');
+
+      // ALL FACTORS GRID
+      document.getElementById('factors-day-badge').textContent = `${day.dayName} ${dateStr}`;
+      const waveQuality = day.waveAvg <= 0.9 ? 'ممتاز للشط والحواجز' : day.waveAvg <= 1.25 ? 'متوسط - مناسب للحواجز' : 'عالي - خليك في البوغاز';
+      const waveTone = day.waveAvg <= 0.9 ? 'success' : day.waveAvg <= 1.25 ? 'warning' : 'error';
+      const presIcon = day.pressureTrend === 'rising' ? '↑ صاعد' : day.pressureTrend === 'steady' ? '→ مستقر' : '↓ هابط';
+      const presTone = day.pressureTrend === 'falling' ? 'warning' : 'success';
+      const clarityText = day.rainMm >= 2 || day.waveAvg >= 1.35 ? 'معكرة (ممتازة للقاروص!)' : day.waveAvg >= 0.9 ? 'شبه رائقة / فوم خفيف' : 'رائقة جداً (الدنيس والبوري)';
+      const tideApprox = `مد عالي تقريباً: ${fmtHourAr(day.moon.transit)} • جزر: ${fmtHourAr((day.moon.transit + 6) % 24)}`;
+
+      document.getElementById('factors-grid').innerHTML = `
+        <!-- Waves -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">الأمواج وحالة البحر</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${toneBadgeClass(waveTone)}">${waveQuality.split('-')[0]}</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold tabular-nums text-[var(--foreground)]">${day.waveAvg.toFixed(1)} م</span>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">أقصى ${day.waveMax.toFixed(1)} م • دورة ${day.wavePeriod.toFixed(1)} ث</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${waveQuality}. اتجاه السويل ${degToDirInfo(day.waveDeg).ar}.</p>
+        </div>
+
+        <!-- Wind -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">الرياح والاتجاه</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-2xl font-extrabold tabular-nums text-[var(--foreground)]">${Math.round(day.windAvg)} عقدة</span>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">(${Math.round(day.windAvg * 1.852)} كم/س)</span>
+              </div>
+              <div class="text-xs font-semibold text-[var(--primary)]">${day.windInfo.ar} • هبّات ${Math.round(day.windGust)} عقدة</div>
+            </div>
+            ${renderCompassSVG(day.windDeg, 50)}
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${day.windInfo.tip}</p>
+        </div>
+
+        <!-- Barometric Pressure -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">الضغط الجوي</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${toneBadgeClass(presTone)}">${presIcon}</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold tabular-nums text-[var(--foreground)]">${day.pressure}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">hPa</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${day.pressureNote}. الضغط المستقر أو الصاعد بعد النوة بيفتح شهية السمك جداً.</p>
+        </div>
+
+        <!-- Moon & Solunar -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">القمر والمد والجزر</span>
+              <div class="text-lg font-extrabold text-[var(--foreground)]">${day.moon.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)] tabular-nums">إضاءة ${day.moon.illumination}% • عمر ${day.moon.age} يوم</div>
+            </div>
+            ${renderMoonSVG(day.moon.phaseFrac, 48)}
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${tideApprox}. ${day.moon.fishNote}</p>
+        </div>
+
+        <!-- Temp & Clarity -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">الحرارة والمطر وصفاء المياه</span>
+            <span class="text-xs font-semibold text-[var(--foreground)] tabular-nums">${day.rainMm > 0 ? `${day.rainMm.toFixed(1)} مم` : 'جاف'}</span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span class="text-2xl font-extrabold tabular-nums text-[var(--foreground)]">${day.tempMax}° / ${day.tempMin}°</span>
+            <span class="text-xs font-semibold text-[var(--primary)] tabular-nums">البحر ~${day.seaTemp.toFixed(1)}°م</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">حالة المياه: <strong class="text-[var(--foreground)]">${clarityText}</strong> • غيوم ${day.cloudPct}%.</p>
+        </div>
+
+        <!-- Active Species -->
+        <div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">السمك النشط النهارده</span>
+            <span class="text-xs font-semibold text-[var(--success)]">موسم الشتاء</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            ${day.activeSpecies.map(sp => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold soft-badge-primary">${sp}</span>`).join('')}
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">أهم الطعوم لليوم: جمبري حي، دود نار، سردين مملح، عجينة للبوري.</p>
+        </div>
+      `;
+
+      // TOP 3 SPOTS PREVIEW
+      document.getElementById('top-spots-preview').innerHTML = rankedSpots.slice(0, 3).map((sp, i) => `
+        <button type="button" onclick="openSpot('${sp.id}')" class="btn-hover text-right p-3 rounded-xl soft-surface border border-[var(--border)] hover:border-[var(--primary)] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${i === 0 ? 'soft-badge-success' : 'soft-badge-primary'}">#${i + 1}</span>
+            <span class="text-base font-extrabold tabular-nums text-[var(--foreground)]">${sp.dayScore}%</span>
+          </div>
+          <div class="text-sm font-bold text-[var(--foreground)] truncate">${sp.name}</div>
+          <div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${sp.reason}</div>
+        </button>
+      `).join('');
+    }
+
+    function updateHourReadout() {
+      const day = state.days[state.selectedDayIdx];
+      const box = document.getElementById('hour-readout');
+      if (state.selectedHour === null) {
+        box.innerHTML = `<span class="text-[var(--muted-foreground)]">اضغط على أي ساعة في المنحنى لمعرفة ارتفاع الموج وسرعة الرياح وتقييم الساعة بالضبط.</span>`;
+        return;
+      }
+      const h = state.selectedHour;
+      const sc = day.hourlyScores[h];
+      const wv = day.hourlyWave[h];
+      const wn = day.hourlyWind[h];
+      const rn = day.hourlyRain[h];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <strong class="text-[var(--foreground)] tabular-nums">الساعة ${fmtHourAr(h)}</strong>
+          <span>النشاط: <strong class="tabular-nums text-[var(--primary)]">${sc}%</strong></span>
+          <span>الموج: <strong class="tabular-nums">${wv.toFixed(1)} م</strong></span>
+          <span>الرياح: <strong class="tabular-nums">${Math.round(wn)} عقدة</strong></span>
+          <span>مطر: <strong class="tabular-nums">${rn > 0 ? rn.toFixed(1) + ' مم' : 'لا يوجد'}</strong></span>
+        </div>
+        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${toneBadgeClass(scoreTone(sc))}">${sc >= 78 ? 'وقت ذهبي' : sc >= 62 ? 'جيد جداً' : 'هادي/متوسط'}</span>
+      `;
+    }
+
+    function renderSpotsTab() {
+      const day = state.days[state.selectedDayIdx];
+      const sel = document.getElementById('spots-day-select');
+      sel.innerHTML = state.days.map((d, i) => `<option value="${i}" ${i === state.selectedDayIdx ? 'selected' : ''}>${d.dayName} (${d.score}%)</option>`).join('');
+      document.getElementById('spots-day-note').textContent = `الترتيب محسوب تلقائياً ليوم ${day.dayName} — موج ${day.waveAvg.toFixed(1)}م • رياح ${Math.round(day.windAvg)} عقدة (${day.windInfo.ar})`;
+
+      const rankedAll = COAST_SPOTS.map(sp => scoreSpotForDay(sp, day)).sort((a, b) => b.dayScore - a.dayScore);
+      document.getElementById('coastal-map-wrap').innerHTML = renderCoastalMapSVG(rankedAll);
+
+      let filtered = rankedAll;
+      if (state.spotFilter === 'best') filtered = rankedAll.slice(0, 3);
+      else if (state.spotFilter === 'fav') filtered = rankedAll.filter(sp => state.favs.includes(sp.id));
+      else if (state.spotFilter !== 'all') filtered = rankedAll.filter(sp => sp.category === state.spotFilter);
+
+      if (filtered.length === 0) {
+        document.getElementById('spots-list').innerHTML = `<div class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">مفيش أماكن في التصنيف ده حالياً. جرّب «الكل» أو أضف أماكن للمفضلة بالضغط على النجمة.</div>`;
+        return;
+      }
+
+      document.getElementById('spots-list').innerHTML = filtered.map(sp => {
+        const rank = rankedAll.findIndex(r => r.id === sp.id) + 1;
+        const isFav = state.favs.includes(sp.id);
+        const isSel = state.selectedSpotId === sp.id;
+        const t = scoreTone(sp.dayScore);
+        return `
+          <article id="spot-card-${sp.id}" class="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-4 space-y-2.5 transition-shadow ${isSel ? 'spot-selected' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${rank === 1 ? 'soft-badge-success' : 'soft-badge-primary'}">ترتيب #${rank} اليوم</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-medium soft-surface border border-[var(--border)] text-[var(--muted-foreground)]">${sp.categoryLabel}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${sp.name}</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">${sp.area}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleFav('${sp.id}')" class="btn-hover p-2 rounded-xl border border-[var(--border)] bg-[var(--background)]" aria-label="المفضلة">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="${isFav ? '#f5c451' : 'none'}" stroke="${isFav ? '#d97706' : 'currentColor'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+                <div class="text-center min-w-[54px] px-2.5 py-1.5 rounded-xl ${toneBadgeClass(t)}">
+                  <div class="text-lg font-extrabold leading-none tabular-nums">${sp.dayScore}</div>
+                  <div class="text-xs leading-none mt-0.5">%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-3 py-2 rounded-xl soft-surface border border-[var(--border)] text-xs text-[var(--foreground)] leading-relaxed">
+              <strong>تقييم النهارده:</strong> ${sp.reason}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div><span class="text-[var(--muted-foreground)]">السمك المستهدف:</span> <strong class="text-[var(--foreground)]">${sp.fish.join('، ')}</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">أفضل طُعم:</span> <strong class="text-[var(--foreground)]">${sp.baits}</strong></div>
+              <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)]">الطريقة:</span> <span class="text-[var(--foreground)]">${sp.method}</span></div>
+              <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)]">نصيحة محلية:</span> <span class="text-[var(--primary)] font-medium">${sp.tip}</span></div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">${sp.access}</span>
+              <a href="https://www.google.com/maps?q=${sp.lat},${sp.lon}" target="_blank" rel="noopener"
+                 class="btn-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold shrink-0"
+                 style="background: var(--primary); color: var(--primary-foreground);">
+                <span>افتح على خرائط جوجل</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAlertsTab() {
+      // Notification permission readout
+      const permEl = document.getElementById('notif-permission-status');
+      const btn = document.getElementById('btn-enable-notif');
+      if (typeof Notification === 'undefined') {
+        permEl.textContent = 'المتصفح الحالي لا يدعم إشعارات النظام — هتوصلك التنبيهات جوه التطبيق مباشرة.';
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+      } else if (Notification.permission === 'granted') {
+        permEl.textContent = '✅ إشعارات المتصفح مفعّلة! هيوصلك تنبيه عند تحديث الأيام أو ارتفاع الموج.';
+        btn.textContent = 'مفعّلة ✓';
+        btn.disabled = true;
+        btn.style.opacity = '0.75';
+      } else if (Notification.permission === 'denied') {
+        permEl.textContent = '⚠️ تم رفض إذن الإشعارات من المتصفح. تقدر تفعّلها من إعدادات الموقع، وكل التنبيهات هتظهر هنا.';
+        btn.textContent = 'مرفوضة من الإعدادات';
+      } else {
+        permEl.textContent = 'اضغط «تفعيل الإشعارات» عشان التطبيق ينبّهك تلقائياً بأفضل الأيام وأي تغيّر في حالة البحر.';
+        btn.textContent = 'تفعيل الإشعارات';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+
+      // Sync rule inputs
+      document.getElementById('rule-score').value = state.rules.minScore;
+      document.getElementById('rule-score-val').textContent = `${state.rules.minScore}%`;
+      document.getElementById('rule-wave').value = state.rules.maxWave;
+      document.getElementById('rule-wave-val').textContent = `${Number(state.rules.maxWave).toFixed(1)} م`;
+      document.getElementById('rule-change').checked = state.rules.notifyOnChange;
+      document.getElementById('rule-time').value = state.rules.reminderTime;
+
+      // Render history
+      const list = document.getElementById('alerts-list');
+      if (state.alerts.length === 0) {
+        list.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] text-center py-6">لا توجد تنبيهات حالياً.</div>`;
+        return;
+      }
+      list.innerHTML = state.alerts.map(a => {
+        const badgeCls = a.type === 'wave' ? 'soft-badge-warning' : a.type === 'best' ? 'soft-badge-success' : 'soft-badge-primary';
+        const lbl = a.type === 'wave' ? 'موج' : a.type === 'best' ? 'فرصة' : 'تحديث';
+        return `
+          <div class="p-3 rounded-xl border border-[var(--border)] ${a.read ? 'soft-surface opacity-85' : 'bg-[var(--card)]'} flex items-start justify-between gap-2.5">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeCls}">${lbl}</span>
+                <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${a.title}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${a.body}</p>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 tabular-nums">${a.time}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGuideTab() {
+      document.getElementById('species-grid').innerHTML = SPECIES_GUIDE.map(sp => `
+        <div class="p-3 rounded-xl soft-surface border border-[var(--border)] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${sp.name}</h3>
+            <span class="text-xs text-[var(--primary)] font-semibold shrink-0">ساحلنا</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">الموسم:</strong> ${sp.season}</div>
+          <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">الطعم:</strong> ${sp.bait}</div>
+          <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">الأماكن:</strong> ${sp.bestSpots}</div>
+          <div class="text-xs text-[var(--primary)] font-medium">${sp.tip}</div>
+        </div>
+      `).join('');
+
+      // Catch log spot dropdown
+      const spotSel = document.getElementById('log-spot');
+      if (spotSel.options.length === 0) {
+        spotSel.innerHTML = COAST_SPOTS.map(s => `<option value="${s.name}">${s.shortName} — ${s.area}</option>`).join('');
+      }
+
+      document.getElementById('log-count').textContent = `${state.logs.length} طلعة`;
+      const logList = document.getElementById('catch-log-list');
+      if (state.logs.length === 0) {
+        logList.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] text-center py-4 border border-dashed border-[var(--border)] rounded-xl">لسه ما سجّلتش طلعات صيد. سجّل أول طلعة عشان تحتفظ بأنجح الأماكن والطعوم بتاعتك!</div>`;
+        return;
+      }
+      logList.innerHTML = state.logs.map((l, idx) => `
+        <div class="p-3 rounded-xl soft-surface border border-[var(--border)] flex items-start justify-between gap-2 text-xs">
+          <div class="space-y-0.5 min-w-0">
+            <div class="font-bold text-[var(--foreground)]">${l.fish} — ${l.spot}</div>
+            <div class="text-[var(--muted-foreground)]">${l.amount ? l.amount + ' • ' : ''}${l.bait ? 'الطعم: ' + l.bait + ' • ' : ''}<span class="tabular-nums">${l.date}</span></div>
+          </div>
+          <button type="button" onclick="deleteLog(${idx})" class="text-[var(--error)] font-semibold hover:underline shrink-0">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. LIVE UPDATE FETCH + REAL DIFF-BASED ALERT ENGINE
+    // =========================================================================
+    function showToast(title, body, type = 'primary') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const borderCol = type === 'success' ? 'var(--success)' : type === 'warning' ? 'var(--warning)' : 'var(--primary)';
+      el.className = 'toast-enter pointer-events-auto p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg flex items-start gap-2.5';
+      el.style.borderRight = `4px solid ${borderCol}`;
+      el.innerHTML = `
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-[var(--foreground)]">${title}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${body}</div>
+        </div>
+        <button type="button" class="text-xs text-[var(--muted-foreground)] px-1" onclick="this.parentElement.remove()">✕</button>
+      `;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 5500);
+    }
+
+    function pushNotification(title, body, type = 'update') {
+      const nowStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      state.alerts.unshift({ id: 'a-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), read: false, type, title, body, time: nowStr });
+      state.alerts = state.alerts.slice(0, 25);
+      saveJSON(STORE_KEYS.alerts, state.alerts);
+
+      showToast(title, body, type === 'wave' ? 'warning' : type === 'best' ? 'success' : 'primary');
+
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body, dir: 'rtl', lang: 'ar' });
+        } catch {}
+      }
+      renderAlertsTab();
+      const unread = state.alerts.filter(a => !a.read).length;
+      const badge = document.getElementById('alert-badge');
+      badge.textContent = unread;
+      badge.style.display = unread > 0 ? 'flex' : 'none';
+    }
+
+    function detectForecastChanges(newDays) {
+      const baseline = loadJSON(STORE_KEYS.baseline, []);
+      const changes = [];
+      const highWaveDays = [];
+      newDays.forEach(nd => {
+        const old = baseline.find(b => b.date === nd.date);
+        if (old) {
+          const delta = nd.score - old.score;
+          if (state.rules.notifyOnChange && Math.abs(delta) >= 8) {
+            changes.push(`${nd.dayName}: ${old.score}% ← ${nd.score}% (${delta > 0 ? '+' : ''}${delta})`);
+          }
+        }
+        if (nd.waveAvg >= state.rules.maxWave) {
+          highWaveDays.push(`${nd.dayName} (${nd.waveAvg.toFixed(1)} م)`);
+        }
+      });
+
+      if (highWaveDays.length > 0) {
+        pushNotification(
+          'تحذير ارتفاع الموج / النوة',
+          `الموج فوق حدك (${Number(state.rules.maxWave).toFixed(1)} م) في: ${highWaveDays.join('، ')}. خليك في بوغاز البرلس أو تحت الكوبري.`,
+          'wave'
+        );
+      }
+
+      if (changes.length > 0) {
+        pushNotification(
+          `تم تحديث توقعات ${changes.length} أيام للصيد!`,
+          changes.join(' | '),
+          'update'
+        );
+      }
+
+      const bestDay = newDays.reduce((b, c) => c.score > b.score ? c : b, newDays[0]);
+      if (bestDay.score >= state.rules.minScore) {
+        pushNotification(
+          `فرصة صيد ممتازة: ${bestDay.dayName} (${bestDay.score}%)`,
+          `تقييم اليوم تخطى حدك (${state.rules.minScore}%) — موج ${bestDay.waveAvg.toFixed(1)} م ورياح ${Math.round(bestDay.windAvg)} عقدة.`,
+          'best'
+        );
+      }
+
+      saveJSON(STORE_KEYS.baseline, newDays.map(d => ({ date: d.date, dayName: d.dayName, score: d.score, waveAvg: d.waveAvg })));
+      saveJSON(STORE_KEYS.days, newDays);
+    }
+
+    async function fetchLiveForecast() {
+      const icon = document.getElementById('refresh-icon');
+      icon.classList.add('animate-spin');
+      try {
+        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${BALTIM_LAT}&longitude=${BALTIM_LON}&hourly=temperature_2m,precipitation,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timezone=Africa%2FCairo&forecast_days=7`;
+        const mUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${BALTIM_LAT}&longitude=${BALTIM_LON}&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature&timezone=Africa%2FCairo&forecast_days=7`;
+        const [wRes, mRes] = await Promise.all([fetch(wUrl), fetch(mUrl)]);
+        if (!wRes.ok || !mRes.ok) throw new Error('API unavailable');
+        const w = await wRes.json();
+        const m = await mRes.json();
+
+        const dayNamesAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const nextDays = [];
+        for (let d = 0; d < 7; d++) {
+          const s = d * 24, e = s + 24;
+          const dateStr = w.hourly.time[s].slice(0, 10);
+          const dObj = new Date(dateStr + 'T12:00:00');
+          const temps = w.hourly.temperature_2m.slice(s, e);
+          const rains = w.hourly.precipitation.slice(s, e);
+          const clouds = w.hourly.cloud_cover.slice(s, e);
+          const pres = w.hourly.surface_pressure.slice(s, e);
+          const winds = w.hourly.wind_speed_10m.slice(s, e);
+          const gusts = w.hourly.wind_gusts_10m.slice(s, e);
+          const wdirs = w.hourly.wind_direction_10m.slice(s, e);
+          const waves = m.hourly.wave_height.slice(s, e).map(v => v ?? 0.6);
+          const wpers = m.hourly.wave_period.slice(s, e).map(v => v ?? 5.5);
+          const mdirs = m.hourly.wave_direction.slice(s, e).map(v => v ?? 315);
+          const ssts = m.hourly.sea_surface_temperature.slice(s, e).filter(v => v != null);
+
+          const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+          const pDelta = pres[23] - pres[0];
+          const pTrend = pDelta > 2.2 ? 'rising' : pDelta < -2.2 ? 'falling' : 'steady';
+
+          nextDays.push(enrichDay({
+            date: dateStr,
+            dayName: dayNamesAr[dObj.getDay()],
+            dataKind: 'تحديث مباشر Open-Meteo',
+            tempMin: Math.round(Math.min(...temps)),
+            tempMax: Math.round(Math.max(...temps)),
+            seaTemp: ssts.length ? avg(ssts) : 18.5,
+            rainMm: rains.reduce((a, b) => a + b, 0),
+            cloudPct: Math.round(avg(clouds)),
+            pressure: Math.round(avg(pres)),
+            pressureTrend: pTrend,
+            pressureNote: `${pTrend === 'rising' ? 'صاعد' : pTrend === 'falling' ? 'هابط' : 'مستقر'} (${Math.round(pres[0])} ← ${Math.round(pres[23])} hPa)`,
+            windAvg: avg(winds),
+            windGust: Math.max(...gusts),
+            windDeg: wdirs[12],
+            waveAvg: avg(waves),
+            waveMax: Math.max(...waves),
+            wavePeriod: avg(wpers),
+            waveDeg: mdirs[12],
+            hourlyWind: winds,
+            hourlyWave: waves,
+            hourlyRain: rains
+          }));
+        }
+
+        state.days = nextDays;
+        state.sourceType = 'live';
+        state.sourceLabel = 'بيانات مباشرة الآن (Open-Meteo الطقس والبحر لبلطيم)';
+        state.lastUpdated = new Date().toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        saveJSON(STORE_KEYS.source, state.sourceLabel);
+        saveJSON(STORE_KEYS.updated, state.lastUpdated);
+        detectForecastChanges(nextDays);
+        renderAll();
+      } catch (err) {
+        // Inside restricted preview sandbox or offline -> inform honestly!
+        showToast('تعذّر الاتصال المباشر بالإنترنت حالياً', 'جاري عرض بيانات Windfinder المحفوظة والحساب الفلكي المحلي. (التحديث المباشر بيشتغل لما تفتح النسخة المثبّتة على موبايلك).', 'warning');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function simulateModelUpdate() {
+      // Useful so the user can test real forecast diff & alert notifications immediately!
+      const updated = state.days.map((d, i) => {
+        if (i === 1) {
+          return enrichDay({ ...d, waveAvg: Math.max(0.45, Number((d.waveAvg - 0.35).toFixed(2))), windAvg: Math.max(5, d.windAvg - 3), dataKind: 'تحديث تجريبي للنموذج' });
+        }
+        if (i === 5) {
+          return enrichDay({ ...d, waveAvg: Number((d.waveAvg + 0.45).toFixed(2)), windAvg: d.windAvg + 5, pressureTrend: 'falling', dataKind: 'تحديث تجريبي للنموذج' });
+        }
+        return d;
+      });
+      state.days = updated;
+      state.sourceType = 'simulated';
+      state.sourceLabel = 'محاكاة تحديث توقعات لاختبار نظام التنبيهات والفروق';
+      state.lastUpdated = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      detectForecastChanges(updated);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. INTERACTION HANDLERS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['today', 'spots', 'alerts', 'guide'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('bg-[var(--card)]', !active);
+        btn.classList.toggle('text-[var(--foreground)]', !active);
+      });
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectDay(idx) {
+      state.selectedDayIdx = idx;
+      state.selectedHour = null;
+      renderTodayTab();
+      renderSpotsTab();
+    }
+
+    function selectHour(h) {
+      state.selectedHour = h;
+      const day = state.days[state.selectedDayIdx];
+      document.getElementById('hourly-chart-wrap').innerHTML = renderHourlyChartSVG(day);
+      updateHourReadout();
+    }
+
+    function openSpot(spotId) {
+      state.selectedSpotId = spotId;
+      state.spotFilter = 'all';
+      document.querySelectorAll('.spot-filter').forEach(b => {
+        const act = b.dataset.spotFilter === 'all';
+        b.classList.toggle('tab-active', act);
+        b.classList.toggle('bg-[var(--card)]', !act);
+        b.classList.toggle('text-[var(--foreground)]', !act);
+      });
+      switchTab('spots');
+      renderSpotsTab();
+      setTimeout(() => {
+        const el = document.getElementById(`spot-card-${spotId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+
+    function selectSpotFromMap(spotId) {
+      state.selectedSpotId = spotId;
+      renderSpotsTab();
+      const el = document.getElementById(`spot-card-${spotId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleFav(spotId) {
+      if (state.favs.includes(spotId)) state.favs = state.favs.filter(x => x !== spotId);
+      else state.favs.push(spotId);
+      saveJSON(STORE_KEYS.favs, state.favs);
+      renderSpotsTab();
+    }
+
+    function deleteLog(idx) {
+      state.logs.splice(idx, 1);
+      saveJSON(STORE_KEYS.logs, state.logs);
+      renderGuideTab();
+    }
+
+    // Bind static events
+    document.querySelectorAll('.nav-tab, .mob-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('btn-bell').addEventListener('click', () => switchTab('alerts'));
+    document.getElementById('btn-refresh').addEventListener('click', fetchLiveForecast);
+    document.getElementById('btn-check-updates').addEventListener('click', fetchLiveForecast);
+    document.getElementById('btn-sim-update').addEventListener('click', simulateModelUpdate);
+    document.getElementById('btn-test-notif').addEventListener('click', () => {
+      const best = getBestDay();
+      pushNotification('تجربة إشعار — صياد بلطيم 🎣', `كل شيء تمام! أفضل يوم حالياً هو ${best.dayName} بتقييم ${best.score}%.`, 'best');
+    });
+    document.getElementById('btn-enable-notif').addEventListener('click', async () => {
+      if (typeof Notification === 'undefined') return;
+      try {
+        const res = await Notification.requestPermission();
+        if (res === 'granted') {
+          pushNotification('تم تفعيل الإشعارات بنجاح!', 'هتوصلك تنبيهات أفضل أيام الصيد وتحديثات البحر دايماً.', 'best');
+        }
+        renderAlertsTab();
+      } catch {
+        showToast('تم تفعيل التنبيهات داخل التطبيق', 'المتصفح قيّد إشعارات النظام هنا، لكن التنبيهات الداخلية شغالة 100%.', 'primary');
+      }
+    });
+    document.getElementById('btn-clear-alerts').addEventListener('click', () => {
+      state.alerts = state.alerts.map(a => ({ ...a, read: true }));
+      saveJSON(STORE_KEYS.alerts, state.alerts);
+      renderAll();
+    });
+    document.getElementById('spots-day-select').addEventListener('change', e => selectDay(Number(e.target.value)));
+    document.querySelectorAll('.spot-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.spotFilter = btn.dataset.spotFilter;
+        document.querySelectorAll('.spot-filter').forEach(b => {
+          const act = b.dataset.spotFilter === state.spotFilter;
+          b.classList.toggle('tab-active', act);
+          b.classList.toggle('bg-[var(--card)]', !act);
+          b.classList.toggle('text-[var(--foreground)]', !act);
+        });
+        renderSpotsTab();
+      });
+    });
+
+    // Alert rules listeners
+    document.getElementById('rule-score').addEventListener('input', e => {
+      state.rules.minScore = Number(e.target.value);
+      document.getElementById('rule-score-val').textContent = `${state.rules.minScore}%`;
+      saveJSON(STORE_KEYS.rules, state.rules);
+    });
+    document.getElementById('rule-wave').addEventListener('input', e => {
+      state.rules.maxWave = Number(e.target.value);
+      document.getElementById('rule-wave-val').textContent = `${state.rules.maxWave.toFixed(1)} م`;
+      saveJSON(STORE_KEYS.rules, state.rules);
+    });
+    document.getElementById('rule-change').addEventListener('change', e => {
+      state.rules.notifyOnChange = e.target.checked;
+      saveJSON(STORE_KEYS.rules, state.rules);
+    });
+    document.getElementById('rule-time').addEventListener('change', e => {
+      state.rules.reminderTime = e.target.value;
+      saveJSON(STORE_KEYS.rules, state.rules);
+    });
+
+    // Catch log form
+    document.getElementById('catch-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const entry = {
+        spot: document.getElementById('log-spot').value,
+        fish: document.getElementById('log-fish').value.trim(),
+        bait: document.getElementById('log-bait').value.trim(),
+        amount: document.getElementById('log-amount').value.trim(),
+        date: document.getElementById('log-date').value || state.days[0].date
+      };
+      if (!entry.fish) return;
+      state.logs.unshift(entry);
+      saveJSON(STORE_KEYS.logs, state.logs);
+      e.target.reset();
+      document.getElementById('log-date').value = state.days[0].date;
+      showToast('تم حفظ الطلعة في دفتر صيدك', `${entry.fish} — ${entry.spot}`, 'success');
+      renderGuideTab();
+    });
+
+    // Boot
+    initState();
+    renderAll();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (navigator.onLine && typeof fetchLiveForecast === 'function') {
+          fetchLiveForecast();
+        }
+      }, 900);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "صياد بلطيم — دليل الصيد من البرلس للمنصورة الجديدة",
+  "short_name": "صياد بلطيم",
+  "description": "تطبيق صيد عربي لساحل بلطيم كفر الشيخ: أفضل أيام وأوقات الصيد، حالة الموج والرياح والضغط والقمر، ترتيب يومي لأهم 9 أماكن صيد من برج البرلس حتى المنصورة الجديدة، مع تنبيهات وتحديثات.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#071d29",
+  "theme_color": "#0b4f6c",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
